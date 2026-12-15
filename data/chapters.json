@@ -1,0 +1,33 @@
+{
+  "bookTitle": "Bioinformatics Algorithms",
+  "bookSubtitle": "An Active Learning Approach — Interactive Book",
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "number": 1,
+      "volume": 1,
+      "title": "Where in the Genome Does DNA Replication Begin?",
+      "titleVi": "Quá trình Nhân đôi DNA Bắt đầu ở Đâu trong Hệ gen?",
+      "path": "data/chapter-01",
+      "available": true
+    },
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "volume": 1,
+      "title": "Which DNA Patterns Play the Role of Molecular Clocks?",
+      "titleVi": "Mẫu DNA nào Đóng vai trò Đồng hồ Phân tử?",
+      "path": "data/chapter-02",
+      "available": true
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "volume": 1,
+      "title": "How Do We Assemble Genomes?",
+      "titleVi": "Làm thế nào để Lắp ráp Hệ gen?",
+      "path": "data/chapter-03",
+      "available": false
+    }
+  ]
+}

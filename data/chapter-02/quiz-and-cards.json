@@ -1,0 +1,488 @@
+{
+  "chapter": 2,
+  "title": "Chapter 2: Which DNA Patterns Play the Role of Molecular Clocks?",
+  "quizzes": [
+    {
+      "id": 1,
+      "scenario": "Trong tế bào thực vật Arabidopsis thaliana, khi mặt trời mọc vào buổi sáng, mức phiên mã của hai gen LCY và CCA1 tăng mạnh, đồng thời mức phiên mã của gen TOC1 giảm xuống mức rất thấp; đến ban đêm khi ánh sáng tắt dần, diễn biến đảo ngược hoàn toàn.",
+      "question": "Cơ chế điều hòa phân tử nào duy trì chu kỳ 24 giờ này giữa LCY, CCA1 và TOC1?",
+      "options": {
+        "A": "Vòng phản hồi âm (negative feedback loop): TOC1 thúc đẩy biểu hiện của LCY và CCA1, còn LCY và CCA1 ức chế ngược lại sự biểu hiện của TOC1.",
+        "B": "Vòng phản hồi dương thuần túy: cả ba gen cùng kích hoạt nhau tăng liên tục cả ngày lẫn đêm.",
+        "C": "LCY và CCA1 phá hủy DNA của gen TOC1 vào buổi sáng rồi tổng hợp lại gen mới vào buổi tối.",
+        "D": "Cơ chế khử amin (deamination) trên mạch đơn tự động tắt gen TOC1 khi có ánh sáng."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Ánh sáng buổi sáng kích hoạt LCY và CCA1 để ức chế TOC1; khi tối dần, LCY và CCA1 giảm nên TOC1 không còn bị ức chế, tăng cực đại vào ban đêm và kích hoạt lại LCY, CCA1, tạo nên vòng phản hồi âm lặp lại theo chu kỳ ~24 giờ.",
+        "B": "Sai. Vòng phản hồi dương thuần túy sẽ đẩy biểu hiện gen lên bão hòa thay vì dao động tuần hoàn ngày–đêm.",
+        "C": "Sai. Các yếu tố phiên mã chỉ bật/tắt mức độ phiên mã (DNA -> RNA), không phá hủy hay tổng hợp lại trình tự DNA của gen.",
+        "D": "Sai. Khử amin là đột biến C -> T trên DNA mạch đơn khi nhân đôi (Chương 1), không phải cơ chế điều hòa nhịp sinh học hàng ngày."
+      }
+    },
+    {
+      "id": 2,
+      "scenario": "Một nhóm nghiên cứu muốn áp dụng lại thuật toán Frequent Words with Mismatches của Chương 1 bằng cách nối toàn bộ 500 vùng ngược dòng (mỗi vùng dài 1.000 nt) thành một chuỗi khổng lồ duy nhất để tìm motif điều hòa dài 15 nt với tối đa 4 đột biến.",
+      "question": "Hai lý do kỹ thuật–sinh học nào khiến cách tiếp cận này không phù hợp cho bài toán tìm regulatory motif?",
+      "options": {
+        "A": "Regulatory motif chỉ tồn tại ở vi khuẩn nên không thể tìm thấy trên thực vật hay ruồi giấm.",
+        "B": "Thuật toán tìm DnaA box quá chậm với k = 15, d = 4, VÀ việc nối chuỗi đánh mất mô hình sinh học: regulatory motif xuất hiện ít nhất 1 lần rải rác ở MỖI vùng ngược dòng chứ không tụ thành clump ở một vùng duy nhất.",
+        "C": "Việc nối chuỗi làm thay đổi khoảng cách Hamming giữa các ký tự trong cùng một 15-mer.",
+        "D": "Không thể tính reverse complement khi nối nhiều chuỗi lại với nhau."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Regulatory motif điều khiển biểu hiện gen ở mọi miền sự sống, bao gồm thực vật (evening element), ruồi giấm (NF-kB), nấm men (CSRE) và vi khuẩn (DosR).",
+        "B": "Đúng. Khác với DnaA box tụ cụm trong 1 vùng ~500 nt, motif điều hòa nằm rải rác trên nhiều vùng ngược dòng khác nhau (mỗi gen ~1 bản sao), và kích thước 4-neighborhood của 15-mer quá lớn cho thuật toán Chương 1.",
+        "C": "Sai. Nối chuỗi chỉ thêm vài k-mer giả tại biên nối chứ không đổi khoảng cách Hamming nội tại của các k-mer sẵn có.",
+        "D": "Sai. Reverse complement vẫn định nghĩa bình thường trên mọi chuỗi DNA; vấn đề nằm ở mô hình sinh học và độ phức tạp."
+      }
+    },
+    {
+      "id": 3,
+      "scenario": "Bạn cố gắng giải Subtle Motif Problem (10 chuỗi dài 600 nt, cấy 15-mer `AAAAAAAAGGGGGGG` với 4 đột biến ngẫu nhiên ở mỗi chuỗi) bằng cách tìm cặp 15-mer giống nhau nhất giữa từng cặp chuỗi.",
+      "question": "Tại sao phương pháp so sánh từng cặp chuỗi (pairwise comparison) lại thất bại trên bài toán này?",
+      "options": {
+        "A": "Vì hai bản sao của cùng một (15, 4)-motif có thể khác nhau tới 8 vị trí, trong khi có hàng nghìn cặp 15-mer ngẫu nhiên trong dữ liệu còn khác nhau ít hơn 8 vị trí.",
+        "B": "Vì 15-mer `AAAAAAAAGGGGGGG` không thể tính khoảng cách Hamming.",
+        "C": "Vì mỗi chuỗi dài 600 nt không đủ chứa một 15-mer.",
+        "D": "Vì hai bản sao của cùng một (15, 4)-motif luôn khác nhau đúng 15 vị trí."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Nếu chuỗi 1 đột biến ở 4 vị trí và chuỗi 2 đột biến ở 4 vị trí khác, khoảng cách Hamming giữa chúng lên tới 8 (như `AgAAgAAAGGttGGG` và `cAAtAAAAcGGGGcG`), chìm nghỉm giữa hàng nghìn cặp ngẫu nhiên có khoảng cách < 8.",
+        "B": "Sai. Mọi cặp chuỗi cùng độ dài đều tính được khoảng cách Hamming bình thường.",
+        "C": "Sai. Một chuỗi dài 600 nt chứa tới 586 chuỗi con 15-mer.",
+        "D": "Sai. Theo bất đẳng thức tam giác, hai bản sao cách mẫu gốc tối đa 4 vị trí chỉ có thể cách nhau tối đa 4 + 4 = 8 vị trí, không thể lên tới 15."
+      }
+    },
+    {
+      "id": 4,
+      "scenario": "Steve Kay dùng DNA array lọc ra 500 gen có biểu hiện tăng mạnh vào buổi tối ở Arabidopsis thaliana. Do thí nghiệm DNA array có nhiễu, có 12 gen trong số 500 gen này thực chất không phải gen nhịp sinh học và hoàn toàn không chứa motif evening element.",
+      "question": "Điều gì xảy ra nếu bạn chạy thuật toán `MOTIFENUMERATION(Dna, k, d)` (Implanted Motif Problem) lên đúng tập 500 chuỗi có nhiễu này?",
+      "options": {
+        "A": "MOTIFENUMERATION tự động loại bỏ 12 chuỗi nhiễu và trả về chính xác `AAAATATCT`.",
+        "B": "MOTIFENUMERATION thất bại (trả về tập rỗng hoặc nhiễu), vì định nghĩa (k, d)-motif đòi hỏi motif phải xuất hiện trong TẤT CẢ 100% các chuỗi đầu vào.",
+        "C": "MOTIFENUMERATION chạy nhanh hơn 12 lần nhờ 12 chuỗi nhiễu.",
+        "D": "MOTIFENUMERATION tự động chuyển sang tối đa hóa Relative Entropy."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. MOTIFENUMERATION kiểm tra điều kiện cứng `appears in EACH string from Dna`, không có cơ chế bỏ qua ngoại lệ.",
+        "B": "Đúng. Chỉ cần duy nhất 1 chuỗi nhiễu không chứa motif là không còn (k, d)-motif nào thỏa mãn điều kiện xuất hiện trong mọi chuỗi — đó là lý do chương chuyển sang bài toán chấm điểm ma trận Motif.",
+        "C": "Sai. Nó vẫn phải duyệt qua toàn bộ lân cận của k-mer, không chạy nhanh hơn theo số chuỗi nhiễu.",
+        "D": "Sai. MOTIFENUMERATION hoàn toàn không dùng Profile hay Relative Entropy."
+      }
+    },
+    {
+      "id": 5,
+      "scenario": "Trong ma trận motif NF-kB gồm 10 dòng (Figure 2.2), cột thứ 2 có phân bố `(6 C, 2 A, 2 T)` và cột thứ 12 có phân bố `(6 C, 4 T)`.",
+      "question": "So sánh đánh giá của `SCORE(Motifs)` và **Entropy** đối với hai cột này như thế nào?",
+      "options": {
+        "A": "Cả `SCORE` và `Entropy` đều đánh giá hai cột bảo tồn như nhau.",
+        "B": "`SCORE` chấm cả hai cột đều bằng 4 (ngang nhau), nhưng `Entropy` chấm cột 12 thấp hơn (~0.971 so với ~1.371) vì cột 12 chỉ tập trung vào 2 bazơ C/T nên bảo tồn hơn về mặt sinh học.",
+        "C": "`Entropy` chấm cột 12 cao hơn cột 2 vì số lượng T ở cột 12 lớn hơn.",
+        "D": "`SCORE` chấm cột 12 bằng 0 vì không có A và G."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Hai thước đo cho kết quả khác nhau rõ rệt ở trường hợp này.",
+        "B": "Đúng. Cả hai cột đều có 4 ký tự khác bazơ phổ biến nhất (C) nên đóng góp 4 vào SCORE; nhưng cột 12 có phân bố (0, 0.6, 0, 0.4) tập trung hơn cột 2 (0.2, 0.6, 0, 0.2), phản ánh đúng các vị trí yếu cho phép 2 bazơ thay thế nhau như ở NF-kB và CSRE.",
+        "C": "Sai. Phân bố càng tập trung vào ít loại bazơ thì độ bất định (Entropy) càng NHỎ.",
+        "D": "Sai. SCORE đếm số ký tự không phải bazơ phổ biến nhất (`10 - 6 = 4`), chỉ bằng 0 khi cả 10 hàng đều là cùng một bazơ."
+      }
+    },
+    {
+      "id": 6,
+      "scenario": "Bạn nhìn vào một **Motif Logo** (như đáy Figure 2.2) và thấy cột vị trí số 3 rất cao (chiều cao bằng 2 bit, chỉ có chữ `G`), trong khi cột vị trí số 10 rất thấp và chứa chồng cả 4 chữ cái `A, C, G, T` kích thước gần bằng nhau.",
+      "question": "Giải thích toán học chính xác cho sự chênh lệch chiều cao cột này là gì?",
+      "options": {
+        "A": "Chiều cao cột tỷ lệ trực tiếp với Entropy $H(p)$, nên cột 3 có $H = 2$ và cột 10 có $H \\approx 0$.",
+        "B": "Chiều cao cột bằng hàm lượng thông tin $2 - H(p)$: cột 3 hoàn toàn bảo tồn có $H = 0$ nên cao tối đa $2 - 0 = 2$; cột 10 phân bố gần đều có $H \\approx 2$ nên chiều cao $2 - H \\approx 0$.",
+        "C": "Chiều cao cột bằng tổng số bazơ G trong cột đó.",
+        "D": "Chiều cao cột bằng số lượng đột biến tối đa cho phép $d$."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Bị đảo ngược: cột bảo tồn tuyệt đối có Entropy bằng 0 (nhỏ nhất), không phải 2.",
+        "B": "Đúng. Với 4 nucleotide, Entropy nằm trong $[0, 2]$ và Information Content = $2 - H(p_1, \\dots, p_4)$; cột càng bảo tồn thì Entropy càng nhỏ và cột logo càng cao.",
+        "C": "Sai. Cột chỉ toàn A, C hay T bảo tồn 100% cũng đạt chiều cao tối đa 2 bit.",
+        "D": "Sai. Motif logo được dựng từ phân bố xác suất cột của Profile matrix, không phụ thuộc tham số d."
+      }
+    },
+    {
+      "id": 7,
+      "scenario": "Bạn đang phân tích ma trận `Motifs` gồm $t = 10$ chuỗi dài $k = 12$ và biết rằng $\\text{SCORE}(\\text{Motifs}) = 30$.",
+      "question": "Đẳng thức toán học cốt lõi nào cho phép chuyển đổi bài toán Motif Finding sang bài toán tương đương **Median String Problem**?",
+      "options": {
+        "A": "$\\text{SCORE}(\\text{Motifs}) = d(\\text{CONSENSUS}(\\text{Motifs}), \\text{Motifs})$ — vì đếm số ký tự chữ thường theo từng cột hoàn toàn bằng tổng khoảng cách Hamming giữa chuỗi đồng thuận và từng hàng.",
+        "B": "$\\text{SCORE}(\\text{Motifs}) = 4^k - H(\\text{Motifs})$.",
+        "C": "$\\text{SCORE}(\\text{Motifs}) = t \\cdot k$ với mọi ma trận motif.",
+        "D": "Chuỗi đồng thuận luôn phải xuất hiện nguyên vẹn trong chuỗi đầu tiên `Dna_1`."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Tổng các ký tự không phải consensus đếm theo cột bằng chính tổng số vị trí lệch với consensus đếm theo hàng, cho phép đổi hướng tìm kiếm từ duyệt $O(n^t)$ tập `Motifs` sang duyệt $4^k$ chuỗi ứng viên `Pattern`.",
+        "B": "Sai. Không có công thức liên hệ tuyến tính kiểu $4^k - H$ giữa SCORE và Entropy.",
+        "C": "Sai. $t \\cdot k$ là tổng số ký tự của cả ma trận; giá trị tối đa của SCORE trên 4 bazơ chỉ là $t \\cdot k \\cdot 3/4$ (hoặc $\\lfloor 3t/4 \\rfloor \\cdot k$).",
+        "D": "Sai. Consensus là chuỗi tổng hợp theo từng cột và có thể không xuất hiện nguyên vẹn trong bất kỳ chuỗi nào của Dna."
+      }
+    },
+    {
+      "id": 8,
+      "scenario": "Bạn cần tìm motif chính xác trên tập dữ liệu gồm $t = 500$ vùng ngược dòng (mỗi vùng dài $n = 1.000$ nt) với độ dài motif $k = 8$.",
+      "question": "So sánh độ phức tạp giữa `BRUTEFORCEMOTIFSEARCH` và `MEDIANSTRING` trên bài toán này?",
+      "options": {
+        "A": "`BRUTEFORCEMOTIFSEARCH` ($O(n^t \\cdot k \\cdot t)$) nhanh hơn vì $n$ nhỏ hơn $4^k$.",
+        "B": "`MEDIANSTRING` ($O(4^k \\cdot n \\cdot k \\cdot t)$) nhanh hơn áp đảo vì $4^8 = 65.536$ hoàn toàn khả thi, trong khi $n^t \\approx 1000^{500}$ lớn hơn số nguyên tử trong vũ trụ.",
+        "C": "Cả hai đều có độ phức tạp $O(n \\cdot k \\cdot t)$ như nhau.",
+        "D": "`MEDIANSTRING` chỉ hoạt động khi $t \\le 10$."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Tuy $n = 1000 < 4^8 = 65.536$, nhưng `BRUTEFORCEMOTIFSEARCH` có lũy thừa $n^t = 1000^{500}$, lớn hơn $4^8$ vô cùng nhiều lần.",
+        "B": "Đúng. Nhờ chọn *k*-mer gần nhất độc lập trong từng chuỗi `Dna_i`, `MEDIANSTRING` chỉ phụ thuộc tuyến tính vào $t$ ($O(4^k \\cdot n \\cdot k \\cdot t)$), cực kỳ hiệu quả khi $k$ nhỏ và $t$ rất lớn.",
+        "C": "Sai. `BRUTEFORCEMOTIFSEARCH` có hàm mũ theo $t$ còn `MEDIANSTRING` có hàm mũ theo $k$.",
+        "D": "Sai. `MEDIANSTRING` xử lý tuyến tính theo $t$ nên chạy rất tốt với $t$ hàng trăm hay hàng nghìn miễn là $k$ nhỏ."
+      }
+    },
+    {
+      "id": 9,
+      "scenario": "Một đồng nghiệp đề xuất tăng tốc `MEDIANSTRING(Dna, k)` bằng cách chỉ duyệt các k-mer *thực sự xuất hiện trong Dna* thay vì duyệt toàn bộ $4^k$ k-mer có thể.",
+      "question": "Nhận xét nào đúng về đề xuất tối ưu này?",
+      "options": {
+        "A": "Đề xuất hoàn toàn tương đương và luôn trả về cùng một median string tối ưu như duyệt $4^k$.",
+        "B": "Đề xuất có thể BỎ SÓT median string tối ưu, vì giống như trong Subtle Motif Problem (`AAAAAAAAGGGGGGG` bị đột biến 4 vị trí ở mọi chuỗi), median string thật có thể không xuất hiện nguyên vẹn trong bất kỳ chuỗi nào của Dna.",
+        "C": "Đề xuất sẽ làm thuật toán chạy chậm hơn $O(4^k)$.",
+        "D": "Đề xuất chỉ bị lỗi khi $k$ là số lẻ."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Chỉ tìm trên các k-mer có mặt trong Dna không đảm bảo tìm ra nghiệm tối ưu toàn cục trên không gian $4^k$.",
+        "B": "Đúng. Trong nhiều bài toán sinh học (như Subtle Motif Problem), mọi bản sao đều mang đột biến nên chuỗi trung vị tối ưu không hề xuất hiện nguyên văn trong Dna.",
+        "C": "Sai. Số k-mer xuất hiện trong Dna tối đa là $t(n - k + 1)$, thường nhỏ hơn $4^k$ khi $k$ lớn, nên nó nhanh hơn nhưng đánh đổi tính chính xác.",
+        "D": "Sai. Tính chẵn/lẻ của $k$ không liên quan đến việc median string có xuất hiện trong Dna hay không."
+      }
+    },
+    {
+      "id": 10,
+      "scenario": "Bạn cài đặt `GREEDYMOTIFSEARCH` bản gốc (KHÔNG dùng pseudocounts) và chạy trên 5 chuỗi có cấy (4, 1)-motif `ACGT`: `ttACCTtaac`, `gATGTctgtc`, `acgGCGTtag`, `ccctaACGAg`, `cgtcagAGGT`. Ngay cả khi ở chuỗi 1 thuật toán chọn đúng `ACCT`, kết quả trên chuỗi 2 vẫn hoàn toàn sai.",
+      "question": "Chính xác điều gì xảy ra bên trong ma trận Profile sau chuỗi 1 khiến thuật toán thất bại?",
+      "options": {
+        "A": "Ma trận Profile chỉ xây từ `ACCT` chứa quá nhiều giá trị `0` (ví dụ cột 2 chỉ có C = 1, T = 0), nên `Pr(ATGT | Profile) = 1 * 0 * 0 * 1 = 0`, khiến mọi 4-mer khác `ACCT` đều có xác suất bằng 0.",
+        "B": "Hàm `SCORE` bị chia cho 0 khi $i = 2$.",
+        "C": "Thuật toán bỏ qua chuỗi 2 và nhảy thẳng sang chuỗi 3.",
+        "D": "Giá trị `Pr(ATGT | Profile)` lớn hơn 1 nên gây tràn số."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Vì cột 2 và cột 3 của Profile tạo từ duy nhất `ACCT` có `P(T, 2) = 0` và `P(G, 3) = 0`, xác suất của motif thật `ATGT` bị nhân với 0 thành 0 — ngang bằng với mọi chuỗi rác khác nên thuật toán chỉ chọn bừa 4-mer đầu tiên của chuỗi 2.",
+        "B": "Sai. `SCORE` là phép cộng số nguyên không âm, không có phép chia cho 0.",
+        "C": "Sai. Vòng lặp `for i = 2 to t` luôn duyệt qua chuỗi 2.",
+        "D": "Sai. Tích các xác suất trong $[0, 1]$ luôn nằm trong $[0, 1]$."
+      }
+    },
+    {
+      "id": 11,
+      "scenario": "Bạn khắc phục lỗi xác suất 0 ở câu trên bằng cách áp dụng **Laplace's Rule of Succession** (cộng pseudocount `+1` vào mọi phần tử của `COUNT(Motifs)`). Giả sử hiện tại bạn có 3 motif 4-mer là `ACCT`, `ATGT`, `acgG`, nên cột đầu tiên có số đếm thô `(A: 3, C: 0, G: 0, T: 0)`.",
+      "question": "Sau khi áp dụng Laplace's Rule of Succession, cột đầu tiên của `PROFILE(Motifs)` có giá trị bằng bao nhiêu?",
+      "options": {
+        "A": "`(4/7, 1/7, 1/7, 1/7)`",
+        "B": "`(4/3, 1/3, 1/3, 1/3)`",
+        "C": "`(3/7, 1/7, 1/7, 1/7)`",
+        "D": "`(4/4, 0/4, 0/4, 0/4)`"
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Cộng +1 vào cả 4 hàng cho count mới là `(3+1, 0+1, 0+1, 0+1) = (4, 1, 1, 1)`; tổng cột là $3 + 4 = 7$, nên xác suất cột là `(4/7, 1/7, 1/7, 1/7)` (tổng đúng bằng 1).",
+        "B": "Sai. Tổng các xác suất vượt quá 1 vì quên cộng thêm 4 vào mẫu số khi cộng +1 cho cả 4 bazơ.",
+        "C": "Sai. Quên cộng +1 cho bazơ A (phải là 3+1 = 4, không phải 3).",
+        "D": "Sai. Đây chưa áp dụng pseudocounts và vẫn giữ nguyên các số 0."
+      }
+    },
+    {
+      "id": 12,
+      "scenario": "Trong quy tắc Cromwell (Cromwell's Rule) lấy cảm hứng từ câu nói nổi tiếng của Oliver Cromwell và bài toán mặt trời mọc của Laplace, bạn được yêu cầu áp dụng tư tưởng này vào việc chấm điểm `Pr(TCGTGGATTTCC | Profile)` trên Profile của NF-kB (trong đó cột 4 có 10 G và 0 T).",
+      "question": "Tại sao không có pseudocounts lại gây ra sự bất công nghiêm trọng giữa `TCGTGGATTTCC` và chuỗi hoàn toàn khác `AAATCTTGGAA`?",
+      "options": {
+        "A": "Vì cả hai đều bị gán xác suất bằng đúng `0`, mặc dù `TCGTGGATTTCC` khớp tới 11/12 vị trí với chuỗi đồng thuận `TCGGGGATTTCC` còn `AAATCTTGGAA` gần như khác hoàn toàn.",
+        "B": "Vì `AAATCTTGGAA` có xác suất bằng `1` còn `TCGTGGATTTCC` có xác suất bằng `0`.",
+        "C": "Vì không có pseudocounts thì Profile matrix không có cột nào tổng bằng 1.",
+        "D": "Vì Cromwell's Rule yêu cầu mọi xác suất phải bằng `0.25`."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Phép nhân tích các cột khiến duy nhất 1 số `0` ở vị trí thứ 4 xóa sạch toàn bộ 11 vị trí khớp cực tốt còn lại, đánh đồng một biến thể gần hoàn hảo với một chuỗi hoàn toàn ngẫu nhiên.",
+        "B": "Sai. Cả hai chuỗi đều cho xác suất bằng 0 khi thiếu pseudocounts.",
+        "C": "Sai. Tổng mỗi cột Profile vẫn bằng 1 ngay cả khi có số 0.",
+        "D": "Sai. Cromwell's Rule chỉ khuyên không gán xác suất tuyệt đối 0 hoặc 1 cho các sự kiện thực nghiệm không mang tính logic tuyệt đối, không ép mọi xác suất về 0.25."
+      }
+    },
+    {
+      "id": 13,
+      "scenario": "Khi phân loại thuật toán ngẫu nhiên trong Chương 2, giáo viên nhắc đến hai nhóm: **Las Vegas** và **Monte Carlo**, đồng thời lấy `RANDOMIZEDMOTIFSEARCH`, `GIBBSSAMPLER` và thí nghiệm cây kim Buffon (*Buffon's needle*) làm ví dụ.",
+      "question": "Phân loại nào sau đây là ĐÚNG?",
+      "options": {
+        "A": "Cả ba ví dụ trên đều là thuật toán **Las Vegas** vì chúng luôn đảm bảo trả về nghiệm chính xác 100% sau mỗi lần chạy.",
+        "B": "Cả ba ví dụ trên đều là thuật toán **Monte Carlo** vì chúng không đảm bảo nghiệm chính xác tuyệt đối trong 1 lần chạy nhưng chạy rất nhanh nên có thể lặp lại nhiều lần để thu được xấp xỉ chất lượng cao.",
+        "C": "`RANDOMIZEDMOTIFSEARCH` là Las Vegas còn `GIBBSSAMPLER` là thuật toán tham lam tất định.",
+        "D": "Thí nghiệm cây kim Buffon là thuật toán vét cạn (brute force), không phải thuật toán ngẫu nhiên."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Las Vegas luôn đảm bảo nghiệm đúng (chỉ ngẫu nhiên ở thời gian chạy); ngược lại, 1 lần chạy `RANDOMIZEDMOTIFSEARCH` hay `GIBBSSAMPLER` hoàn toàn có thể ra nghiệm kém.",
+        "B": "Đúng. Cả `RANDOMIZEDMOTIFSEARCH`, `GIBBSSAMPLER` và xấp xỉ $\\pi \\approx 2/P_e$ từ Buffon's needle (Laplace, 1812) đều là thuật toán **Monte Carlo**.",
+        "C": "Sai. Cả hai đều là thuật toán ngẫu nhiên Monte Carlo.",
+        "D": "Sai. Buffon's needle được Chương 2 giới thiệu chính là thuật toán Monte Carlo đầu tiên trên thế giới."
+      }
+    },
+    {
+      "id": 14,
+      "scenario": "Nhìn thấy vòng lặp `while forever` trong mã giả của `RANDOMIZEDMOTIFSEARCH(Dna, k, t)`, một lập trình viên lo ngại chương trình có thể bị treo trong vòng lặp vô hạn.",
+      "question": "Lập luận toán học nào chứng minh chắc chắn rằng `RANDOMIZEDMOTIFSEARCH` luôn dừng sau hữu hạn bước?",
+      "options": {
+        "A": "Vì vòng lặp chỉ tiếp tục khi `SCORE(Motifs) < SCORE(BestMotifs)`; mà `SCORE` là số nguyên không âm ($\\ge 0$) có giá trị ban đầu hữu hạn ($\\le t \\cdot k$), nên nó chỉ có thể giảm chặt một số hữu hạn lần trước khi nhảy vào nhánh `else return BestMotifs`.",
+        "B": "Vì biến `BestMotifs` tự động bị xóa sau 1.000 bước.",
+        "C": "Vì hàm `RANDOM(N)` chỉ sinh tối đa 100 số ngẫu nhiên.",
+        "D": "Thực tế `RANDOMIZEDMOTIFSEARCH` có thể lặp vô hạn nên bắt buộc phải đặt tham số $N$ như `GIBBSSAMPLER`."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Đây chính là lời giải của Exercise Break trong Chương 2: `SCORE(BestMotifs)` là số nguyên không âm bị chặn dưới bởi 0 và giảm ít nhất 1 đơn vị sau mỗi vòng lặp tiếp diễn, nên vòng lặp chắc chắn dừng sau tối đa $t \\cdot k$ bước.",
+        "B": "Sai. Không có cơ chế tự xóa hay giới hạn cứng 1.000 bước trong vòng lặp `while forever`.",
+        "C": "Sai. `RANDOM` chỉ được dùng 1 lần để khởi tạo ban đầu trước vòng lặp `while`.",
+        "D": "Sai. `GIBBSSAMPLER` cần tham số $N$ vì nó có thể đi sang trạng thái score cao hơn, còn `RANDOMIZEDMOTIFSEARCH` giảm chặt `SCORE(BestMotifs)` nên tự đảm bảo dừng."
+      }
+    },
+    {
+      "id": 15,
+      "scenario": "Một đồng nghiệp hoài nghi: 'Nếu `RANDOMIZEDMOTIFSEARCH` bắt đầu từ việc chọn hoàn toàn ngẫu nhiên các k-mer trong `Dna`, thì ma trận Profile đầu tiên chẳng phải sẽ đều tăm tắp 0.25 và vô dụng sao? Tại sao thuật toán vẫn tìm ra được motif thật?'",
+      "question": "Lời giải thích cốt lõi nhất từ Chương 2 là gì?",
+      "options": {
+        "A": "Vì trong `Dna` thực sự có cấy motif lặp lại ở nhiều chuỗi, nên chỉ cần các k-mer ngẫu nhiên ban đầu tình cờ bắt trúng dù chỉ 1 (hoặc vài) bản sao của motif thật — điều gần như chắc chắn xảy ra khi chạy lặp hàng nghìn lần — sẽ tạo ra độ chệch thống kê (statistical bias) kéo Profile lệch khỏi 0.25 về phía motif thật.",
+        "B": "Vì `RANDOMIZEDMOTIFSEARCH` thực chất kiểm tra trước vị trí motif thật rồi mới gieo xúc xắc.",
+        "C": "Vì phân bố đều 0.25 luôn tự động biến thành consensus string sau đúng 1 bước.",
+        "D": "Vì các chuỗi DNA trong tự nhiên không bao giờ chứa A và T."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Như ví dụ `ACGT` ở Chương 2, chỉ cần 1 chuỗi cuối tình cờ chọn trúng `AGGT` (trong khi 4 chuỗi kia tạo nền đều) đã kéo cột Profile lên `0.4` ở các vị trí của `ACGT` và lập tức hút cả 5 chuỗi về đúng motif thật.",
+        "B": "Sai. Thuật toán hoàn toàn không biết trước vị trí motif thật.",
+        "C": "Sai. Nếu Profile thực sự đều 0.25 tuyệt đối ở mọi cột, mọi k-mer đều có xác suất bằng nhau ($0.25^k$) và không có tín hiệu định hướng nào.",
+        "D": "Sai. DNA luôn gồm 4 nucleotide A, C, G, T."
+      }
+    },
+    {
+      "id": 16,
+      "scenario": "Trong `GIBBSSAMPLER`, sau khi loại bỏ chuỗi `i` và tính xác suất của các 4-mer trong chuỗi `i` bằng Profile (có pseudocounts), bạn thu được vector xác suất chưa chuẩn hóa cho 3 vị trí là `(0.1, 0.2, 0.3)` (tổng bằng `0.6`).",
+      "question": "Hàm `RANDOM(0.1, 0.2, 0.3)` sẽ chọn vị trí thứ 3 với xác suất bằng bao nhiêu, và điểm khác biệt lớn nhất của bước cập nhật này so với `RANDOMIZEDMOTIFSEARCH` là gì?",
+      "options": {
+        "A": "Xác suất chọn vị trí 3 là `0.3 / 0.6 = 1/2`; khác với `RANDOMIZEDMOTIFSEARCH` luôn chọn tất định k-mer xác suất cao nhất cho cả $t$ chuỗi, `GIBBSSAMPLER` chỉ thay đổi 1 chuỗi/bước và chọn ngẫu nhiên có trọng số nên có thể tạm thời tăng score để thoát khỏi cực trị cục bộ.",
+        "B": "Xác suất chọn vị trí 3 là `1/3` (xúc xắc đều); `GIBBSSAMPLER` chỉ chọn khi score giảm chặt.",
+        "C": "Xác suất chọn vị trí 3 là `1.0` vì `0.3` là giá trị lớn nhất.",
+        "D": "Hàm `RANDOM` báo lỗi vì tổng `0.1 + 0.2 + 0.3 != 1`."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. `RANDOM(p_1, ..., p_n)` chuẩn hóa bằng cách chia cho tổng $C = \\sum p_j$, nên $(0.1, 0.2, 0.3) \\to (1/6, 2/6, 3/6 = 1/2)$. Cơ chế đổi từng chuỗi một và lấy mẫu ngẫu nhiên giúp tránh vứt bỏ đồng loạt motif đúng và có thể thoát khỏi *local optimum*.",
+        "B": "Sai. Đây là xúc xắc lệch (biased die) theo tỷ lệ xác suất, không phải xúc xắc đều, và `GIBBSSAMPLER` cho phép bước tạm tăng score.",
+        "C": "Sai. Chọn xác suất lớn nhất 100% là Profile-most probable k-mer (tất định), không phải Profile-randomly generated k-mer.",
+        "D": "Sai. Chương 2 định nghĩa mở rộng `RANDOM(p_1, ..., p_n)` cho mọi bộ số không âm có tổng $C > 0$ bằng cách tự động chia cho $C$."
+      }
+    },
+    {
+      "id": 17,
+      "scenario": "Bạn chạy `GIBBSSAMPLER` (2.000 lần × N = 200) trên Subtle Motif Problem (cấy 15-mer `AAAAAAAAGGGGGGG` với 4 đột biến/chuỗi, tổng score cấy = 40) và bất ngờ nhận được tập motif có `SCORE(Motifs) = 38` (thấp hơn cả 40!).",
+      "question": "Tại sao một thuật toán tìm motif lại có thể tìm ra tập motif có điểm thấp hơn cả mẫu cấy gốc?",
+      "options": {
+        "A": "Chắc chắn code tính `SCORE` bị sai vì không thể tồn tại điểm nhỏ hơn 40.",
+        "B": "Hoàn toàn bình thường: trong tập chuỗi ngẫu nhiên hoặc do các đột biến ngẫu nhiên tình cờ trùng nhau ở một vài cột (tạo ra consensus hơi lệch như `AAAAAAgAGGGGGGt`), tổng số ký tự không phải consensus có thể nhỏ hơn 40.",
+        "C": "Vì `GIBBSSAMPLER` bỏ qua 2 chuỗi trong 10 chuỗi đầu vào nên tổng điểm giảm đi.",
+        "D": "Vì pseudocounts `+1` được trừ trực tiếp vào `SCORE(Motifs)`."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Score = 40 chỉ là tổng khoảng cách tới chuỗi gốc `AAAAAAAAGGGGGGG`; nếu ở một cột nào đó nhiều đột biến tình cờ rơi vào cùng một bazơ khác (hoặc có chuỗi con ngẫu nhiên bảo tồn hơn), `SCORE` thực tế có thể dưới 40.",
+        "B": "Đúng. Chương 2 ghi nhận trực tiếp kết quả này: 2.000 lần chạy `GIBBSSAMPLER` tìm ra `AAAAAAgAGGGGGGt` với score = 38 < 40.",
+        "C": "Sai. Mỗi bước `GIBBSSAMPLER` tạm bỏ 1 chuỗi để xây Profile rồi lập tức đặt lại 1 motif cho chuỗi đó, nên `SCORE` luôn tính trên đủ cả $t = 10$ chuỗi.",
+        "D": "Sai. Pseudocounts chỉ dùng khi xây `PROFILE(Motifs)` để tính xác suất, không cộng/trừ vào `SCORE(Motifs)`."
+      }
+    },
+    {
+      "id": 18,
+      "scenario": "Khi phân tích tập dữ liệu **DosR** của vi khuẩn lao *Mycobacterium tuberculosis* (10 vùng ngược dòng × 250 nt điều khiển trạng thái ngủ đông khi thiếu oxy *hypoxia*), nhóm nghiên cứu không biết trước độ dài motif $k$. Ở $k = 12$, `MEDIANSTRING` cho `GGACTTCCGGCC` (score 23) và `RANDOMIZEDMOTIFSEARCH` cho `GGACCAACGGCC` (score 28).",
+      "question": "Tại sao khi thử mở rộng lên độ dài thật $k = 20$ (`CGGGACCTACGTCCCTAGCC`), nhóm lại phải dựa vào `RANDOMIZEDMOTIFSEARCH` (score 57) và `GIBBSSAMPLER` (score 55) thay vì `MEDIANSTRING`?",
+      "options": {
+        "A": "Vì `MEDIANSTRING` phải duyệt $4^{20} \\approx 10^{12}$ chuỗi ứng viên nên quá chậm không thể chạy ở $k = 20$, trong khi `RANDOMIZEDMOTIFSEARCH` và `GIBBSSAMPLER` chỉ tốn thời gian đa thức theo $k$.",
+        "B": "Vì `MEDIANSTRING` chỉ chạy được cho thực vật chứ không chạy được cho vi khuẩn lao.",
+        "C": "Vì `GIBBSSAMPLER` tự động đoán ra $k = 20$ mà không cần người dùng truyền tham số $k$.",
+        "D": "Vì ở $k = 20$, `SCORE(Motifs)` luôn bằng 0."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. `MEDIANSTRING` bùng nổ theo hàm mũ $4^k$ (đã mất nửa ngày ở $k = 13$); các thuật toán Monte Carlo như `RANDOMIZEDMOTIFSEARCH` và `GIBBSSAMPLER` dễ dàng tìm motif dài $k = 20$ chứa trọn đoạn 12-mer bên trong.",
+        "B": "Sai. `MEDIANSTRING` là thuật toán xử lý chuỗi tổng quát, độc lập với loài sinh vật.",
+        "C": "Sai. `GIBBSSAMPLER(Dna, k, t, N)` vẫn nhận $k$ làm tham số đầu vào; người dùng phải thử nhiều giá trị $k$.",
+        "D": "Sai. Motif 20-mer của DosR có score thực tế là 57 (`RANDOMIZEDMOTIFSEARCH`) và 55 (`GIBBSSAMPLER`)."
+      }
+    },
+    {
+      "id": 19,
+      "scenario": "Bạn đang tìm motif điều hòa trong một sinh vật có thành phần nền nucleotide bị lệch cực mạnh: 50% `A`, 18% `C`, 20% `G`, 12% `T` (hoặc 85% `A`). Khi tối thiểu hóa `SCORE` hoặc `Entropy`, thuật toán liên tục trả về motif vô nghĩa `aaaa` (Entropy = `0.72`) và bỏ qua motif sinh học thật `GCCG` (Entropy = `3.53`).",
+      "question": "Giải pháp toán học chuẩn trong Chương 2 (Detour: Relative Entropy) để cứu motif `GCCG` là gì?",
+      "options": {
+        "A": "Chuyển sang **tối đa hóa Relative Entropy** ($\\text{Cross-entropy} - \\text{Entropy}$), tính đến phân bố nền $b_r$: `GCCG` đạt $9.85 - 3.53 = 6.32$, vượt xa `aaaa` chỉ đạt $4.18 - 0.72 = 3.46$.",
+        "B": "Tiếp tục **tối thiểu hóa Relative Entropy** để loại bỏ `GCCG`.",
+        "C": "Xóa toàn bộ ký tự `A` khỏi dữ liệu đầu vào trước khi chạy thuật toán.",
+        "D": "Giảm kích thước $k$ xuống còn $k = 1$."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Relative Entropy đo độ khác biệt giữa phân bố cột motif $p_{r,j}$ và phân bố nền $b_r$ (không có dấu trừ ở đầu như Entropy), nên ta phải **tối đa hóa** nó để ưu tiên các motif nổi bật bất thường so với nền giàu A.",
+        "B": "Sai. Nếu tối thiểu hóa Relative Entropy, ta lại chọn motif giống hệt phân bố nền (Relative Entropy = 0).",
+        "C": "Sai. Xóa `A` làm gãy vỡ hoàn toàn vị trí và ngữ cảnh của mọi motif thật.",
+        "D": "Sai. $k = 1$ không mô tả được bất kỳ motif bám yếu tố phiên mã nào."
+      }
+    },
+    {
+      "id": 20,
+      "scenario": "Một nhà sinh học muốn dùng các thuật toán Chương 2 (trên bảng chữ cái 4 chữ A, C, G, T) để tìm motif **CSRE** dài 16 nt ở nấm men *S. cerevisiae* (`CSKWYWWATKWATYYK`, trong đó 11 vị trí có thể nhận 1 trong 2 bazơ như W = A/T, S = G/C, K = G/T, Y = C/T).",
+      "question": "Tại sao motif CSRE lại là một thách thức lớn (Complications in Motif Finding) đối với các thuật toán tìm motif 4-chữ tiêu chuẩn?",
+      "options": {
+        "A": "Vì 11 vị trí thoái hóa hai-bazơ tương ứng với $2^{11} = 2.048$ motif riêng lẻ trên bảng chữ cái 4 ký tự, khiến mỗi biến thể cụ thể trở nên quá yếu và loãng để phát hiện riêng rẽ.",
+        "B": "Vì DNA của nấm men không dùng bảng chữ cái A, C, G, T.",
+        "C": "Vì độ dài 16 nt quá ngắn để dùng thuật toán tìm motif.",
+        "D": "Vì CSRE luôn nằm ở vùng mã hóa protein chứ không ở vùng ngược dòng."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Một motif mạnh trong bảng chữ cái lai (IUPAC) lại phân tách thành $2^{11} = 2.048$ chuỗi 16-mer khác nhau trên bảng 4 ký tự, làm tín hiệu bảo tồn từng chuỗi bị phân tán mạnh.",
+        "B": "Sai. DNA nấm men vẫn gồm 4 nucleotide A, C, G, T; ký hiệu W, S, K, Y chỉ là ký hiệu gộp biểu diễn các vị trí thoái hóa.",
+        "C": "Sai. 16 nt là độ dài motif khá lớn (dài hơn cả DnaA box 9 nt và NF-kB 12 nt).",
+        "D": "Sai. CSRE là vị trí gắn yếu tố phiên mã điều hòa ở nấm men."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "id": 1,
+      "category": "Biology",
+      "front": "Ba gen điều hòa chính nào tạo nên đồng hồ sinh học (circadian clock) ở thực vật và chúng tương tác theo cơ chế nào?",
+      "back": "LCY, CCA1 và TOC1 tạo vòng phản hồi âm (negative feedback loop): TOC1 kích hoạt LCY và CCA1, còn LCY và CCA1 ức chế TOC1 (ánh sáng buổi sáng kích hoạt LCY/CCA1)."
+    },
+    {
+      "id": 2,
+      "category": "Biology",
+      "front": "Transcription factor, regulatory motif và upstream region có mối quan hệ gì?",
+      "back": "Transcription factor (yếu tố phiên mã) là protein điều hòa bật/tắt gen bằng cách bám vào regulatory motif (đoạn DNA ngắn) nằm trong upstream region (vùng ngược dòng dài 600–1.000 nt trước điểm bắt đầu của gen)."
+    },
+    {
+      "id": 3,
+      "category": "Biology",
+      "front": "Evening element là gì và Steve Kay (2000) đã chứng minh vai trò của nó ra sao?",
+      "back": "Là 9-mer AAAATATCT xuất hiện 46 lần trong vùng ngược dòng của ~500 gen nhịp sinh học ở Arabidopsis thaliana (tìm qua DNA array). Khi gây đột biến vào motif này, gen mất hoàn toàn tính chất nhịp sinh học."
+    },
+    {
+      "id": 4,
+      "category": "Biology",
+      "front": "Sự khác biệt cốt lõi giữa tìm DnaA box (Chương 1) và tìm Regulatory Motif (Chương 2)?",
+      "back": "DnaA box tụ thành cụm (clump) nhiều lần trong 1 đoạn ngắn ~500 nt; còn regulatory motif xuất hiện ít nhất 1 lần (thường biến dị mạnh hơn) rải rác trên nhiều vùng ngược dòng khác nhau của nhiều gen."
+    },
+    {
+      "id": 5,
+      "category": "Algorithms",
+      "front": "(k, d)-motif và Subtle Motif Problem được định nghĩa như thế nào?",
+      "back": "(k, d)-motif là k-mer xuất hiện trong MỌI chuỗi của Dna với tối đa d sai khác. Subtle Motif Problem cấy 15-mer AAAAAAAAGGGGGGG bị đột biến 4 vị trí vào 10 chuỗi ngẫu nhiên dài 600 nt."
+    },
+    {
+      "id": 6,
+      "category": "Algorithms",
+      "front": "Tại sao Implanted Motif Problem (MOTIFENUMERATION) dễ thất bại trên dữ liệu DNA array thực tế?",
+      "back": "Vì dữ liệu DNA array có nhiễu: chỉ cần duy nhất 1 chuỗi không thực sự chứa motif là không còn (k, d)-motif nào tồn tại; ngoài ra MOTIFENUMERATION quá chậm khi k, d lớn."
+    },
+    {
+      "id": 7,
+      "category": "Scoring",
+      "front": "Định nghĩa Motifs, COUNT(Motifs), PROFILE(Motifs), CONSENSUS(Motifs) và SCORE(Motifs)?",
+      "back": "Motifs (t×k): 1 k-mer/chuỗi; COUNT (4×k): số đếm A,C,G,T theo cột; PROFILE: COUNT chia cho t (tổng mỗi cột = 1); CONSENSUS: bazơ phổ biến nhất mỗi cột; SCORE: tổng số ký tự không phải bazơ phổ biến nhất."
+    },
+    {
+      "id": 8,
+      "category": "Scoring",
+      "front": "Công thức Entropy H(p) và giá trị cực tiểu / cực đại của một cột DNA?",
+      "back": "H(p_1, ..., p_4) = -sum(p_i * log2(p_i)) với 0*log2(0) = 0. Cực tiểu = 0 (hoàn toàn bảo tồn 100% 1 bazơ); cực đại = 2 (phân bố đều 1/4 cho cả 4 bazơ)."
+    },
+    {
+      "id": 9,
+      "category": "Scoring",
+      "front": "Motif logo biểu diễn thông tin gì trên mỗi cột?",
+      "back": "Kích thước tương đối từng chữ cái biểu diễn tần suất bazơ đó trong cột; tổng chiều cao cột biểu diễn hàm lượng thông tin (information content) = 2 - H(p). Cột càng cao tức là càng bảo tồn."
+    },
+    {
+      "id": 10,
+      "category": "Algorithms",
+      "front": "Đẳng thức cốt lõi chuyển Motif Finding sang Median String và ý nghĩa độ phức tạp?",
+      "back": "SCORE(Motifs) = d(CONSENSUS(Motifs), Motifs). Chuyển từ BRUTEFORCEMOTIFSEARCH O(n^t · k · t) sang MEDIANSTRING O(4^k · n · k · t) — cực nhanh khi k nhỏ và t lớn."
+    },
+    {
+      "id": 11,
+      "category": "Algorithms",
+      "front": "Profile-most probable k-mer trong chuỗi Text là gì?",
+      "back": "Là k-mer Pattern trong Text tối đa hóa xác suất Pr(Pattern | Profile) = tích các P_{Pattern[j], j} qua k cột (nếu hòa thì lấy k-mer xuất hiện đầu tiên)."
+    },
+    {
+      "id": 12,
+      "category": "Scoring",
+      "front": "Cromwell's Rule và Laplace's Rule of Succession (pseudocounts) giải quyết lỗi gì trong GREEDYMOTIFSEARCH?",
+      "back": "Tránh các số 0 trong Profile matrix (vốn xóa sạch xác suất của mọi biến thể lệch dù chỉ 1 vị trí). Cộng +1 vào mọi ô COUNT(Motifs) giúp score Subtle Motif giảm mạnh từ 58 xuống 41."
+    },
+    {
+      "id": 13,
+      "category": "Algorithms",
+      "front": "Phân biệt thuật toán ngẫu nhiên Las Vegas và Monte Carlo?",
+      "back": "Las Vegas luôn đảm bảo trả về nghiệm chính xác 100%; Monte Carlo không đảm bảo chính xác sau 1 lần chạy nhưng chạy rất nhanh nên có thể lặp hàng nghìn lần để lấy nghiệm tốt nhất."
+    },
+    {
+      "id": 14,
+      "category": "Algorithms",
+      "front": "RANDOMIZEDMOTIFSEARCH hoạt động thế nào và tại sao chắc chắn dừng?",
+      "back": "Khởi tạo ngẫu nhiên Motifs, lặp Profile = PROFILE(Motifs) -> Motifs = MOTIFS(Profile, Dna) chừng nào SCORE còn giảm chặt. Chắc chắn dừng vì SCORE là số nguyên không âm bị chặn dưới bởi 0."
+    },
+    {
+      "id": 15,
+      "category": "Algorithms",
+      "front": "Sự khác biệt cốt lõi giữa GIBBSSAMPLER và RANDOMIZEDMOTIFSEARCH?",
+      "back": "RANDOMIZEDMOTIFSEARCH thay đổi đồng loạt cả t motif mỗi bước và chỉ đi xuống theo score; GIBBSSAMPLER chỉ rút và thay 1 motif ngẫu nhiên mỗi bước bằng Profile-randomly generated k-mer (chấp nhận tạm tăng score để thoát local optimum)."
+    },
+    {
+      "id": 16,
+      "category": "Algorithms",
+      "front": "Hàm RANDOM(p_1, ..., p_n) trong GIBBSSAMPLER chuẩn hóa xác suất như thế nào?",
+      "back": "Với mọi bộ số không âm có tổng C = sum(p_i) > 0, nó mô phỏng xúc xắc lệch trả về chỉ số i với xác suất chuẩn hóa p_i / C (ví dụ (0.1, 0.2, 0.3) -> (1/6, 2/6, 3/6))."
+    },
+    {
+      "id": 17,
+      "category": "Biology",
+      "front": "Yếu tố phiên mã DosR ở vi khuẩn lao (MTB) làm gì và motif của nó dài bao nhiêu?",
+      "back": "DosR điều hòa 25 gen đáp ứng thiếu oxy (hypoxia) giúp Mycobacterium tuberculosis chuyển sang trạng thái ngủ đông (lao tiềm ẩn, kháng kháng sinh). Motif dài 20 nt: CGGGACCTACGTCCCTAGCC (GibbsSampler đạt score 55)."
+    },
+    {
+      "id": 18,
+      "category": "Biology",
+      "front": "DNA array đo mức biểu hiện gen bằng nguyên lý nào?",
+      "back": "Chip thủy tinh/silicon gắn hàng triệu trình tự đầu dò (probe); các phân tử mục tiêu (target) gắn huỳnh quang liên kết bổ sung với probe tương ứng — cường độ huỳnh quang càng mạnh chứng tỏ mức biểu hiện gen càng cao."
+    },
+    {
+      "id": 19,
+      "category": "Probability & Detours",
+      "front": "Bài toán cây kim Buffon (Buffon's needle) liên quan thế nào đến thuật toán Monte Carlo?",
+      "back": "Khi chiều dài kim bằng bề rộng ván (= 2), xác suất kim cắt vạch là Pr(loss) = 2/pi. Laplace (1812) đề xuất thả kim lặp lại nhiều lần lấy tần suất thực nghiệm P_e để ước lượng pi ~ 2/P_e — thuật toán Monte Carlo đầu tiên."
+    },
+    {
+      "id": 20,
+      "category": "Scoring",
+      "front": "Khi nào cần dùng Relative Entropy thay cho Entropy, và ta tối thiểu hóa hay tối đa hóa nó?",
+      "back": "Dùng khi phân bố nền nucleotide b_r bị lệch mạnh (VD: 85% A). Cần TỐI ĐA HÓA Relative Entropy = Cross-entropy - Entropy để motif sinh học thật (GCCG: 6.32) vượt qua motif nền giàu A (aaaa: 3.46)."
+    }
+  ]
+}

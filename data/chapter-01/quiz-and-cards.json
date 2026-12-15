@@ -1,0 +1,488 @@
+{
+  "chapter": 1,
+  "title": "Chapter 1: Where in the Genome Does DNA Replication Begin?",
+  "quizzes": [
+    {
+      "id": 1,
+      "scenario": "Một nhóm kỹ sư liệu pháp gen đang chỉnh sửa một viral vector mang gen điều trị để đưa vào tế bào bệnh nhân. Sau khi cắt bỏ một đoạn dài 450 nucleotide tưởng chừng 'không mã hóa protein', vector vẫn xâm nhập được vào tế bào nhưng không thể nhân lên để tạo đủ protein điều trị.",
+      "question": "Nguyên nhân hợp lý nhất giải thích hiện tượng trên dựa theo Chương 1 là gì?",
+      "options": {
+        "A": "Đoạn bị cắt bỏ chứa vùng khởi đầu sao chép (oriC), khiến DNA polymerase không thể khởi phát nhân đôi vector.",
+        "B": "Đoạn bị cắt bỏ chứa enzyme DNA ligase nên vector không thể xâm nhập màng tế bào.",
+        "C": "Đoạn bị cắt bỏ làm đảo chiều đọc tiêu chuẩn của DNA từ 5' -> 3' sang 3' -> 5'.",
+        "D": "Đoạn bị cắt bỏ làm tăng tốc độ khử amin (deamination) khiến toàn bộ cytosine biến thành guanine."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Trong liệu pháp gen, các nhà sinh học phải xác định chính xác vị trí oriC trên viral vector để đảm bảo các thao tác chỉnh sửa gen không làm hỏng oriC; nếu mất oriC, vector không thể nhân đôi trong tế bào.",
+        "B": "Sai. DNA ligase chỉ khâu các đoạn Okazaki trong quá trình nhân đôi và không phải yếu tố giúp viral vector xuyên qua thành/màng tế bào.",
+        "C": "Sai. Chiều đọc hóa học 5' -> 3' của mạch DNA do cấu trúc đường pentose-phosphate quy định và không thể bị đảo ngược chỉ bằng việc cắt bỏ một đoạn trình tự.",
+        "D": "Sai. Khử amin (deamination) chuyển Cytosine (C) thành Thymine (T), không phải Guanine (G), và không xảy ra do cắt bỏ một vùng không mã hóa."
+      }
+    },
+    {
+      "id": 2,
+      "scenario": "Bạn triển khai hàm PATTERNCOUNT(Text, Pattern) bằng phương thức tích hợp `Text.count(Pattern)` của Python và chạy thử với `Text = 'CGATATATCCATAG'`, `Pattern = 'ATA'`. Kết quả trả về là 2, trong khi bộ test của bài toán Frequent Words yêu cầu kết quả là 3.",
+      "question": "Lỗi kỹ thuật nằm ở đâu và thuật toán PATTERNCOUNT trong sách xử lý như thế nào?",
+      "options": {
+        "A": "Python đếm theo chỉ số 1-based nên bỏ sót ký tự cuối cùng của chuỗi.",
+        "B": "`Text.count()` chỉ đếm các lần xuất hiện không chồng lấp, còn PATTERNCOUNT trượt cửa sổ từng 1 vị trí (i = 0 đến |Text| - |Pattern|) nên đếm cả các lần chồng lấp.",
+        "C": "PATTERNCOUNT tự động đếm gộp cả trình tự bổ sung đảo ngược (TAT) nên ra kết quả là 3.",
+        "D": "PATTERNCOUNT cho phép tối đa 1 mismatch nên khớp thêm chuỗi 'ATG'."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Python dùng chỉ số 0-based giống quy ước của sách, và vấn đề không nằm ở ký tự cuối.",
+        "B": "Đúng. Trong 'CGATATATCCATAG', 'ATA' xuất hiện tại vị trí 2, 4 (chồng lấp lên vị trí 2), và 10. Hàm `str.count()` của Python bỏ qua phần chồng lấp nên chỉ trả về 2, còn PATTERNCOUNT duyệt mọi chỉ số i từ 0 đến |Text| - |Pattern| nên đếm đúng 3.",
+        "C": "Sai. PATTERNCOUNT chỉ so khớp chính xác `Text(i, |Pattern|) = Pattern`, không tính reverse complement.",
+        "D": "Sai. Đếm có mismatch là bài toán của `APPROXIMATEPATTERNCOUNT`, không phải `PATTERNCOUNT`."
+      }
+    },
+    {
+      "id": 3,
+      "scenario": "Khi phân tích vùng oriC dài 540 nt của Vibrio cholerae với k = 9, thuật toán Frequent Words trả về 4 ứng viên cùng xuất hiện 3 lần: ATGATCAAG, CTTGATCAT, TCTTGATCA và CTCTTGATC.",
+      "question": "Dấu hiệu sinh học–tin sinh học nào giúp nổi bật cặp ứng viên sáng giá nhất làm DnaA box của V. cholerae?",
+      "options": {
+        "A": "TCTTGATCA và CTCTTGATC chỉ dịch nhau 1 nucleotide nên chắc chắn là DnaA box thực sự.",
+        "B": "ATGATCAAG và CTTGATCAT là bổ sung đảo ngược (reverse complement) của nhau, nâng tổng số lần xuất hiện trên hai mạch lên 6 lần.",
+        "C": "ATGATCAAG chứa nhiều bazơ G và C nhất nên chống chịu được quá trình khử amin.",
+        "D": "CTTGATCAT là 9-mer duy nhất xuất hiện đúng 17 lần rải đều khắp hệ gen V. cholerae."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Hai 9-mer dịch nhau 1 vị trí thường chỉ là hệ quả chồng lấp của một đoạn lặp dài hơn (10-mer CTCTTGATCA), không làm tăng số vị trí gắn DnaA độc lập.",
+        "B": "Đúng. Vì protein DnaA không phân biệt mạch DNA nào, ATGATCAAG và reverse complement CTTGATCAT đều là vị trí gắn hợp lệ; việc cả hai cùng xuất hiện tổng cộng 6 lần trong ~500 nt có ý nghĩa thống kê cực cao.",
+        "C": "Sai. ATGATCAAG chỉ có 3/9 bazơ là G/C (tỷ lệ GC thấp), tiêu chí chọn ở đây là tần suất bất thường kết hợp bổ sung đảo ngược.",
+        "D": "Sai. ATGATCAAG mới là mẫu được minh họa xuất hiện 17 lần trong toàn hệ gen, và điều quan trọng là nó chỉ tụ cụm tại oriC (151913, 152013, 152394) chứ không phải 'rải đều'."
+      }
+    },
+    {
+      "id": 4,
+      "scenario": "Một đồng nghiệp lấy mạch khuôn DNA `5'-AGTCGCATAGT-3'` và viết hàm tìm mạch bổ sung bằng cách chỉ thay thế từng bazơ (A<->T, C<->G) để thu được `TCAGCGTATCA` rồi lưu kết quả này làm Reverse Complement.",
+      "question": "Lỗi sai trong cách làm của đồng nghiệp là gì và kết quả đúng phải là gì?",
+      "options": {
+        "A": "Thiếu bước đảo ngược chuỗi vì hai mạch DNA chạy ngược chiều 5' -> 3'; kết quả đúng là `ACTATGCGACT`.",
+        "B": "Thay thế sai quy tắc bổ sung (phải đổi A<->G và C<->T); kết quả đúng là `GACTATGCTAC`.",
+        "C": "Không có lỗi gì, `TCAGCGTATCA` chính là reverse complement chuẩn theo quy ước 5' -> 3'.",
+        "D": "Cần đảo ngược chuỗi trước nhưng không thay thế bazơ; kết quả đúng là `TGATACGCTGA`."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Vì hai mạch bổ sung chạy đối song (antiparallel) và mọi chuỗi DNA đều được đọc theo chiều 5' -> 3', sau khi lấy bổ sung `TCAGCGTATCA` ta phải đảo ngược lại để được `ACTATGCGACT`.",
+        "B": "Sai. Quy tắc bắt cặp Watson-Crick là A<->T và C<->G.",
+        "C": "Sai. `TCAGCGTATCA` là mạch bổ sung đọc theo chiều 3' -> 5', vi phạm quy ước đọc 5' -> 3'.",
+        "D": "Sai. Reverse complement đòi hỏi đồng thời hai phép biến đổi: lấy bổ sung từng nucleotide và đảo ngược thứ tự."
+      }
+    },
+    {
+      "id": 5,
+      "scenario": "Sau khi xác nhận `ATGATCAAG/CTTGATCAT` là DnaA box của V. cholerae, bạn chạy Pattern Matching tìm cặp 9-mer này trên hệ gen mới giải trình tự của Thermotoga petrophila nhưng kết quả trả về 0 vị trí trong oriC.",
+      "question": "Bước chuyển đổi tư duy thuật toán đúng tiếp theo là gì?",
+      "options": {
+        "A": "Kết luận Thermotoga petrophila không có oriC vì sống ở môi trường trên 80°C.",
+        "B": "Chuyển từ tìm cụm của một 9-mer cố định sang bài toán Clump Finding: tìm mọi k-mer tạo (L, t)-clump trong hệ gen.",
+        "C": "Tăng độ dài k từ 9 lên 50 để tránh bỏ sót DnaA box.",
+        "D": "Chạy FREQUENTWORDS trực tiếp trên toàn bộ hệ gen thay vì chia cửa sổ."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Mọi vi khuẩn đều cần nhân đôi hệ gen; T. petrophila chỉ dùng DnaA box khác (`CCTACCACC`/`GGTGGTAGG`).",
+        "B": "Đúng. Vì mỗi loài vi khuẩn có thể dùng trình tự DnaA box khác nhau, ta phải tìm mọi k-mer lặp ít nhất t lần trong bất kỳ cửa sổ độ dài L (thường L = 500) nào của hệ gen.",
+        "C": "Sai. DnaA box của vi khuẩn thường dài khoảng 9 nt; tăng k = 50 sẽ không tìm thấy đoạn lặp nào.",
+        "D": "Sai. Frequent Words trên toàn bộ hệ gen tìm các chuỗi lặp rải rác toàn hệ gen chứ không nhắm vào sự tập trung cục bộ trong vùng ngắn ~500 nt như oriC."
+      }
+    },
+    {
+      "id": 6,
+      "scenario": "Bạn chạy thuật toán Clump Finding với k = 9, L = 500, t = 3 trên toàn bộ hệ gen Escherichia coli (~4.6 triệu nt) và nhận được hàng trăm 9-mer khác nhau tạo clump rải rác khắp hệ gen.",
+      "question": "Tại sao phương pháp Clump Finding đơn thuần thất bại trong tình huống này và ta nên làm gì tiếp theo?",
+      "options": {
+        "A": "Vì E. coli không có DnaA box; cần bỏ qua việc tìm 9-mer hoàn toàn.",
+        "B": "Vì hệ gen chứa nhiều loại thông điệp/đoạn lặp khác tạo (500, 3)-clump không liên quan đến oriC; cần khai thác bất đối xứng nhân đôi (biểu đồ Skew) để khoanh vùng oriC trước.",
+        "C": "Vì L = 500 quá lớn; chỉ cần giảm xuống L = 25 là tìm ra đúng 1 clump duy nhất.",
+        "D": "Vì thuật toán Clump Finding không xét chỉ số 0-based."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. E. coli có DnaA box đã xác chứng thực nghiệm (`TTATCCACA`/`TGTGGATAA`).",
+        "B": "Đúng. Clump Finding trên toàn hệ gen E. coli gây 'bùng nổ thông điệp ẩn' (hàng trăm ứng viên). Khai thác sự bất đối xứng nhân đôi và khử amin qua Minimum Skew giúp định vị xấp xỉ oriC trước khi tìm DnaA box.",
+        "C": "Sai. Các DnaA box trong oriC nằm rải rác trong vùng dài khoảng vài trăm nucleotide (~500 nt); giảm L = 25 sẽ bỏ sót hầu hết DnaA box.",
+        "D": "Sai. Lệch chỉ số 0-based hay 1-based chỉ làm lệch vị trí 1 đơn vị, không liên quan đến việc có hàng trăm clump."
+      }
+    },
+    {
+      "id": 7,
+      "scenario": "Một sinh viên sinh học hỏi vì sao tế bào không thể dùng đúng 4 DNA polymerase chạy liên tục cùng lúc từ oriC đến terC trên cả 4 nửa mạch mà lại phải tổng hợp các đoạn Okazaki phức tạp rồi nhờ DNA ligase nối lại.",
+      "question": "Ràng buộc phân tử cốt lõi nào bắt buộc quá trình nhân đôi DNA phải diễn ra bất đối xứng như vậy?",
+      "options": {
+        "A": "DNA polymerase chỉ có thể di chuyển đơn hướng trên mạch khuôn theo chiều 3' -> 5', nên không thể sao chép liên tục dọc nửa mạch xuôi (5' -> 3' từ oriC đến terC).",
+        "B": "DNA polymerase chỉ nhận diện được bazơ A và T nên phải dừng lại mỗi khi gặp G hoặc C.",
+        "C": "Chạc ba nhân đôi chỉ mở về một phía duy nhất từ oriC nên nửa vòng kia phải chờ.",
+        "D": "Enzyme DNA ligase không thể hoạt động trên nửa mạch ngược."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Do tính đơn hướng (3' -> 5' trên mạch khuôn), DNA polymerase đi liên tục trên nửa mạch ngược (leading) nhưng trên nửa mạch xuôi (lagging) phải chờ chạc ba mở ~2.000 nt, gắn primer mới rồi tổng hợp ngược về phía oriC thành từng đoạn Okazaki.",
+        "B": "Sai. DNA polymerase ghép cả 4 loại nucleotide A, C, G, T.",
+        "C": "Sai. Từ oriC hình thành 2 chạc ba nhân đôi (replication forks) mở về cả hai hướng ngược nhau quanh nhiễm sắc thể vòng tới terC.",
+        "D": "Sai. Nửa mạch ngược tổng hợp liên tục nên không tạo ra các đoạn Okazaki rời rạc cần DNA ligase khâu nối."
+      }
+    },
+    {
+      "id": 8,
+      "scenario": "Khi kiểm tra bảng thống kê nucleotide của một vi khuẩn mới (tương tự Figure 1.10 trên Thermotoga petrophila), bạn thấy số lượng A và T gần như bằng nhau giữa hai nửa mạch, nhưng trên nửa mạch xuôi (forward half-strand) có ít C hơn rõ rệt so với nửa mạch ngược, còn trên nửa mạch ngược có ít G hơn rõ rệt.",
+      "question": "Cơ chế sinh hóa nào trực tiếp tạo ra sự chênh lệch đối xứng của cặp C và G này?",
+      "options": {
+        "A": "Quá trình sao chép lỗi của DNA ligase làm mất ngẫu nhiên bazơ G.",
+        "B": "Quá trình khử amin (deamination) chuyển C thành T tăng tốc 100 lần trên DNA mạch đơn của nửa mạch xuôi, tạo cặp lệch T-G và sau đó sửa thành T-A ở vòng sau (làm giảm G trên nửa mạch ngược).",
+        "C": "Nửa mạch ngược tồn tại ở trạng thái mạch đơn lâu hơn nên mất nhiều G qua quá trình khử amin.",
+        "D": "Protein DnaA phá hủy các bazơ C nằm ngoài vùng oriC."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. DNA ligase chỉ nối khung đường-phosphate giữa các đoạn Okazaki, không gây mất chọn lọc bazơ G.",
+        "B": "Đúng. Nửa mạch xuôi ở dạng mạch đơn lâu hơn → khử amin C -> T tăng 100× làm giảm C trên nửa mạch xuôi; cặp lệch T-G sửa thành T-A ở chu kỳ nhân đôi kế tiếp làm giảm G trên nửa mạch ngược (mạch con sinh ra từ nửa mạch xuôi).",
+        "C": "Sai. Ngược lại: nửa mạch ngược nhân đôi liên tục nên ở trạng thái mạch kép phần lớn thời gian, còn nửa mạch xuôi mới ở trạng thái mạch đơn lâu.",
+        "D": "Sai. Protein DnaA chỉ bám vào DnaA box để khởi phát nhân đôi, không có chức năng phá hủy cytosine."
+      }
+    },
+    {
+      "id": 9,
+      "scenario": "Bạn có chuỗi DNA ngắn `Genome = 'CATGGGCATCGGCCATACGCC'` và cần tính mảng `SKEW_i(Genome)` với `SKEW_0 = 0`.",
+      "question": "Giá trị của `SKEW_i` cho 7 vị trí đầu tiên (`i = 0, 1, 2, 3, 4, 5, 6`, tương ứng tiền tố `'CATGGG'`) là dãy nào sau đây?",
+      "options": {
+        "A": "0, -1, -1, -1, 0, 1, 2",
+        "B": "0, 1, 1, 1, 0, -1, -2",
+        "C": "0, -1, 0, -1, 0, 1, 2",
+        "D": "1, 0, 0, 0, 1, 2, 3"
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Bắt đầu SKEW_0 = 0; gặp C (-1) -> -1; A (0) -> -1; T (0) -> -1; G (+1) -> 0; G (+1) -> 1; G (+1) -> 2.",
+        "B": "Sai. Đã đảo ngược dấu giữa C và G (SKEW = #G - #C, không phải #C - #G).",
+        "C": "Sai. Gặp A và T không làm thay đổi giá trị SKEW (giữ nguyên -1).",
+        "D": "Sai. Theo định nghĩa, SKEW_0(Genome) luôn bằng 0."
+      }
+    },
+    {
+      "id": 10,
+      "scenario": "Hai nhà tin sinh học cùng tuyến tính hóa một nhiễm sắc thể vi khuẩn hình vòng để vẽ biểu đồ Skew, nhưng Người A cắt vòng ở vị trí bất kỳ $X$, còn Người B cắt ở vị trí $Y$ cách đó 1 triệu nucleotide.",
+      "question": "Vị trí đạt cực tiểu (Minimum Skew) trên nhiễm sắc thể vòng mà hai người tìm được sẽ như thế nào?",
+      "options": {
+        "A": "Khác nhau hoàn toàn vì thay đổi điểm bắt đầu làm thay đổi độ dốc tăng/giảm của nửa mạch xuôi và ngược.",
+        "B": "Chỉ cùng vị trí trên nhiễm sắc thể vòng nếu cả hai đều tình cờ cắt đúng tại terC.",
+        "C": "Trỏ vào cùng một vị trí sinh học trên nhiễm sắc thể vòng, vì dịch chuyển điểm bắt đầu chỉ tịnh tiến đường cong Skew theo trục tung (và xoay vòng trục hoành) chứ không đổi điểm chuyển từ giảm sang tăng.",
+        "D": "Người B sẽ tìm ra cực đại thay vì cực tiểu."
+      },
+      "correct_answer": "C",
+      "explanations": {
+        "A": "Sai. Hướng tăng/giảm cục bộ phụ thuộc vào chiều 5' -> 3' và tỷ lệ G/C tại vùng đó, không phụ thuộc điểm bắt đầu tuyến tính hóa.",
+        "B": "Sai. Dù cắt ở đâu (kể cả ngay giữa nửa mạch xuôi hoặc gần oriC), điểm chuyển từ giảm liên tục sang tăng liên tục vẫn nằm tại cùng tọa độ sinh học của oriC (với sai khác biên không đáng kể nếu tổng #G - #C toàn vòng gần 0).",
+        "C": "Đúng. Thay đổi điểm cắt vòng chỉ cộng/trừ một hằng số vào SKEW trên hai đoạn vòng và xoay trục hoành, nên đáy toàn cục (điểm chuyển từ giảm sang tăng) vẫn trỏ về đúng oriC.",
+        "D": "Sai. Cực đại luôn tương ứng điểm chuyển từ tăng sang giảm (terC), không thể biến thành cực tiểu chỉ vì đổi điểm cắt."
+      }
+    },
+    {
+      "id": 11,
+      "scenario": "Trên E. coli, biểu đồ Skew đạt cực tiểu tại vị trí `3923620`, nhưng khi bạn chạy Frequent Words (k = 9, kể cả reverse complement, khớp chính xác d = 0) trên cửa sổ 500 nt bắt đầu từ `3923620`, không có 9-mer nào xuất hiện từ 3 lần trở lên.",
+      "question": "Cách xử lý đúng nhất để tìm ra DnaA box thực nghiệm `TTATCCACA` của E. coli là gì?",
+      "options": {
+        "A": "Mở rộng cửa sổ lên L = 50.000 nt và tiếp tục tìm khớp chính xác d = 0.",
+        "B": "Giữ cửa sổ nhỏ quanh vị trí cực tiểu Skew (L = 500) và chuyển sang tìm Frequent Words with Mismatches (d = 1) and Reverse Complements.",
+        "C": "Chuyển sang tìm 9-mer quanh vị trí cực đại Skew `1550413`.",
+        "D": "Loại bỏ các bazơ C khỏi chuỗi để khử ảnh hưởng của Deamination."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Mở rộng cửa sổ quá lớn sẽ kéo vào rất nhiều đoạn lặp không phải DnaA box (nhiễu), đồng thời vẫn không giải quyết được việc bản thân các DnaA box trong oriC có đột biến điểm.",
+        "B": "Đúng. Protein DnaA vẫn bám được vào các biến thể sai khác 1 nucleotide (như `TTATACACA`, `TTTGGATAA`). Kết hợp cửa sổ 500 nt quanh `3923620` với d = 1 và reverse complement tìm ra đúng `TTATCCACA`/`TGTGGATAA` (4 lần).",
+        "C": "Sai. Vị trí cực đại Skew `1550413` tương ứng vùng kết thúc terC, không phải oriC.",
+        "D": "Sai. Xóa bazơ C làm phá hủy hoàn toàn cấu trúc và vị trí của mọi k-mer trong DNA."
+      }
+    },
+    {
+      "id": 12,
+      "scenario": "Một lập trình viên giải bài toán Frequent Words with Mismatches (k = 5, d = 1) bằng cách chỉ duyệt các 5-mer *thực sự xuất hiện nguyên vẹn* trong chuỗi `Text = 'AACAAGCATAAACATTAAAGAG'` rồi tính `COUNT_1` cho chúng.",
+      "question": "Tại sao thuật toán này cho kết quả SAI trên chuỗi đầu vào trên?",
+      "options": {
+        "A": "Vì `COUNT_1` yêu cầu chuỗi phải dài tối thiểu 500 ký tự.",
+        "B": "Vì 5-mer thường gặp nhất với d = 1 là `'AAAAA'` (COUNT_1 = 4 qua AACAA, ATAAA, AAACA, AAAGA), nhưng bản thân `'AAAAA'` KHÔNG HỀ xuất hiện chính xác trong Text.",
+        "C": "Vì hàm Hamming distance không áp dụng được cho chuỗi chứa toàn chữ 'A'.",
+        "D": "Vì thuật toán bỏ sót reverse complement `'TTTTT'`."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Bài toán Frequent Words with Mismatches áp dụng cho mọi độ dài chuỗi `|Text| >= k`.",
+        "B": "Đúng. Chương 1 nhấn mạnh một bẫy kinh điển: k-mer tối ưu với tối đa d mismatch không nhất thiết phải xuất hiện nguyên vẹn trong Text; đó là lý do ta phải sinh `NEIGHBORS(Text(i, k), d)` cho mọi k-mer của Text.",
+        "C": "Sai. Hamming distance đo số vị trí khác nhau giữa hai chuỗi bất kỳ cùng độ dài, kể cả `'AAAAA'`.",
+        "D": "Sai. Bài toán Frequent Words with Mismatches (chưa có Reverse Complements) không yêu cầu cộng reverse complement; lỗi gốc nằm ở việc bỏ qua các ứng viên trong d-neighborhood không xuất hiện trực tiếp trong Text."
+      }
+    },
+    {
+      "id": 13,
+      "scenario": "Bạn cần chạy Frequent Words (khớp chính xác, d = 0) trên một chuỗi dài `|Text| = 50.000` nhưng giá trị k rất lớn: `k = 20`.",
+      "question": "Giữa `FASTERFREQUENTWORDS` (dùng Frequency Array) và `FINDINGFREQUENTWORDSBYSORTING` (dùng sắp xếp), lựa chọn nào khả thi và vì sao?",
+      "options": {
+        "A": "Dùng `FASTERFREQUENTWORDS` vì độ phức tạp luôn tuyến tính theo |Text| bất kể k lớn đến đâu.",
+        "B": "Dùng `FINDINGFREQUENTWORDSBYSORTING` vì mảng Frequency Array cần kích thước $4^{20} \\approx 10^{12}$ phần tử gây tràn RAM ngay lập tức, trong khi Sorting chỉ xử lý $|Text| - k + 1 \\approx 50.000$ phần tử.",
+        "C": "Dùng `FREQUENTWORDS` cơ bản vì nó không tốn mảng $4^k$ và chạy nhanh hơn Sorting khi |Text| = 50.000.",
+        "D": "Cả hai đều bất khả thi vì `PATTERNTONUMBER` không tính được với k = 20."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. `FASTERFREQUENTWORDS` tốn $O(4^k + |Text| \\cdot k)$ thời gian và $O(4^k)$ bộ nhớ; với k = 20, $4^{20} > 10^{12}$ hoàn toàn bất khả thi.",
+        "B": "Đúng. Sắp xếp mảng INDEX kích thước chỉ ~50.000 số nguyên 64-bit tốn $O(|Text| \\cdot (k + \\log |Text|))$ thời gian và chỉ vài trăm KB bộ nhớ.",
+        "C": "Sai. `FREQUENTWORDS` cơ bản tốn $O(|Text|^2 \\cdot k) \\approx 5 \\times 10^{10}$ phép tính, chậm hơn Sorting hàng chục nghìn lần.",
+        "D": "Sai. Với k = 20, $4^{20} = 2^{40}$ vừa khít trong số nguyên 64-bit chuẩn, nên `PATTERNTONUMBER` hoạt động hoàn toàn bình thường."
+      }
+    },
+    {
+      "id": 14,
+      "scenario": "Khi cài đặt `PATTERNTONUMBER` và `NUMBERTOPATTERN` (quy ước A=0, C=1, G=2, T=3), bạn tính được `NUMBERTOPATTERN(9904, 7) = 'GCGGTAA'`.",
+      "question": "Không cần chia lại từ đầu, kết quả của `NUMBERTOPATTERN(9904, 8)` là gì?",
+      "options": {
+        "A": "`'GCGGTAAA'` (thêm 'A' vào cuối chuỗi).",
+        "B": "`'AGCGGTAA'` (thêm 'A' vào đầu chuỗi).",
+        "C": "`'TGCGGTAA'` (thêm 'T' vào đầu chuỗi).",
+        "D": "Không thể xác định vì 9904 vượt quá $4^7$."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Thêm 'A' (0) vào cuối sẽ nhân giá trị số lên 4 lần ($4 \\times 9904 = 39616$).",
+        "B": "Đúng. Trong hệ cơ số 4, chữ số 'A' tương ứng số 0; thêm 'A' ở đầu (vị trí bậc cao nhất $4^7$) giữ nguyên giá trị số 9904 và tăng độ dài k từ 7 lên 8.",
+        "C": "Sai. Thêm 'T' (3) ở đầu sẽ cộng thêm $3 \\times 4^7$ vào chỉ số.",
+        "D": "Sai. $4^7 = 16384 > 9904$, nên 9904 hoàn toàn hợp lệ cho cả k = 7 và k = 8."
+      }
+    },
+    {
+      "id": 15,
+      "scenario": "Thuật toán `CLUMPFINDING` ngây thơ tốn $O(|Genome| \\cdot (4^k + L \\cdot k))$ khi tìm $(L, t)$-clump trên hệ gen dài 4.6 triệu nt. Bạn nâng cấp lên `BETTERCLUMPFINDING` bằng kỹ thuật cửa sổ trượt.",
+      "question": "Khi cửa sổ độ dài L trượt từ vị trí `i - 1` sang vị trí `i`, `BETTERCLUMPFINDING` cập nhật `FREQUENCYARRAY` như thế nào?",
+      "options": {
+        "A": "Đặt lại toàn bộ `FREQUENCYARRAY` về 0 rồi gọi lại `COMPUTINGFREQUENCIES` trên cửa sổ mới.",
+        "B": "Giảm 1 tại chỉ số của k-mer đầu tiên vừa rời khỏi cửa sổ `Genome(i - 1, k)` và tăng 1 tại chỉ số của k-mer cuối cùng vừa bước vào cửa sổ `Genome(i + L - k, k)`.",
+        "C": "Chỉ tăng 1 tại vị trí `Genome(i, k)` mà không cần giảm bất kỳ phần tử nào.",
+        "D": "Giảm 1 tại `Genome(i, k)` và tăng 1 tại `Genome(i + L, k)`."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Đây chính là cách làm chậm của `CLUMPFINDING` cũ.",
+        "B": "Đúng. Hai cửa sổ liên tiếp dài L chia sẻ toàn bộ các k-mer ở giữa, chỉ khác duy nhất 2 k-mer biên: `FirstPattern = Genome(i - 1, k)` bị loại ra (-1) và `LastPattern = Genome(i + L - k, k)` đi vào (+1), rút độ phức tạp xuống $O(4^k + |Genome| \\cdot k)$.",
+        "C": "Sai. Nếu không trừ đi k-mer rời khỏi cửa sổ, tần suất sẽ cộng dồn trên toàn hệ gen thay vì trong cửa sổ dài L.",
+        "D": "Sai. Cả hai chỉ số đều bị lệch: k-mer rời đi bắt đầu ở `i - 1`, còn k-mer cuối cùng nằm trọn trong cửa sổ `[i, i + L - 1]` phải bắt đầu ở `i + L - k` (vì `i + L` nằm ngoài cửa sổ)."
+      }
+    },
+    {
+      "id": 16,
+      "scenario": "Trong hàm đệ quy `NEIGHBORS(Pattern, d)`, bạn đã có tập `SuffixNeighbors = NEIGHBORS(SUFFIX(Pattern), d)`. Khi duyệt một chuỗi `Text` thuộc `SuffixNeighbors`, bạn kiểm tra `HAMMINGDISTANCE(SUFFIX(Pattern), Text)`.",
+      "question": "Quy tắc ghép ký tự đầu để tạo k-mer hợp lệ trong `NEIGHBORS(Pattern, d)` là gì, và tập `NEIGHBORS('ACG', 1)` có bao nhiêu chuỗi?",
+      "options": {
+        "A": "Nếu khoảng cách < d thì ghép cả 4 nucleotide {A, C, G, T}, ngược lại (bằng d) chỉ ghép `FIRSTSYMBOL(Pattern)`; `NEIGHBORS('ACG', 1)` có 10 chuỗi.",
+        "B": "Luôn ghép cả 4 nucleotide {A, C, G, T} bất kể khoảng cách bao nhiêu; `NEIGHBORS('ACG', 1)` có 12 chuỗi.",
+        "C": "Nếu khoảng cách = d thì ghép cả 4 nucleotide, nếu < d thì chỉ ghép `FIRSTSYMBOL(Pattern)`; `NEIGHBORS('ACG', 1)` có 9 chuỗi.",
+        "D": "Chỉ sinh các chuỗi có khoảng cách đúng bằng d nên không bao gồm bản thân `'ACG'`; `NEIGHBORS('ACG', 1)` có 9 chuỗi."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Nếu phần hậu tố đã dùng hết d sai khác thì ký tự đầu bắt buộc phải khớp `FIRSTSYMBOL(Pattern)`; nếu dùng ít hơn d sai khác thì ta còn quyền đổi ký tự đầu sang bất kỳ nucleotide nào trong {A, C, G, T}. Số chuỗi là $\\binom{3}{0}3^0 + \\binom{3}{1}3^1 = 1 + 9 = 10$.",
+        "B": "Sai. Nếu hậu tố đã có đúng d mismatch mà ta đổi thêm ký tự đầu sẽ tạo ra d + 1 mismatch (vi phạm định nghĩa d-neighborhood).",
+        "C": "Sai. Điều kiện bị đảo ngược hoàn toàn.",
+        "D": "Sai. Định nghĩa d-neighborhood là khoảng cách Hamming *tối đa* d (`<= d`), nên luôn bao gồm cả chính `Pattern` (khoảng cách 0)."
+      }
+    },
+    {
+      "id": 17,
+      "scenario": "Bạn phân tích biểu đồ Skew của vi khuẩn cộng sinh Wigglesworthia glossinidia (như Figure 1.15) và thấy xuất hiện hai cực tiểu cục bộ rất rõ rệt. Một thành viên trong nhóm lập tức kết luận chắc chắn vi khuẩn này có 2 vùng oriC tự nhiên.",
+      "question": "Phản biện khoa học nào dưới đây là chính xác nhất theo phần Open Problems của Chương 1?",
+      "options": {
+        "A": "Vi khuẩn tuyệt đối không thể có nhiều hơn 1 oriC, ngay cả khi chèn nhân tạo cũng sẽ làm chết tế bào.",
+        "B": "Hai cực tiểu cục bộ có thể là dấu hiệu của 2 oriC, nhưng cũng có thể do đảo đoạn hệ gen (reversal) hoặc chuyển gen ngang (horizontal gene transfer) gây méo Skew; cần tìm thêm bằng chứng là hai cụm DnaA box giống nhau tại hai cực tiểu đó.",
+        "C": "Mọi biểu đồ Skew có nhiều hơn 1 cực tiểu đều chứng tỏ mẫu đó là nấm men chứ không phải vi khuẩn.",
+        "D": "Chỉ cần chạy lại Minimum Skew từ điểm cắt khác thì cực tiểu thứ hai sẽ biến mất."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Thí nghiệm của Wang et al. (2011) đã chèn thành công một oriC nhân tạo cách 1 triệu nt ở E. coli và vi khuẩn vẫn nhân đôi bình thường tại cả hai vị trí.",
+        "B": "Đúng. Đảo đoạn (lật một đoạn từ nửa mạch xuôi sang ngược) hoặc chuyển gen ngang giữa các loài đều tạo ra các đỉnh/đáy giả trên đồ thị Skew; cần kiểm chứng bằng việc phát hiện các DnaA box tương đồng quanh cả hai cực tiểu.",
+        "C": "Sai. Nhiều vi khuẩn và cổ khuẩn (như Sulfolobus solfataricus có 3 oriC) cũng có nhiều cực tiểu Skew.",
+        "D": "Sai. Đổi điểm cắt vòng chỉ tịnh tiến đồ thị, không xóa bỏ được các cực tiểu cục bộ nội tại."
+      }
+    },
+    {
+      "id": 18,
+      "scenario": "Bạn mở rộng pipeline tìm `oriC` từ vi khuẩn sang cổ khuẩn (*Archaea*) và nấm men (*Saccharomyces cerevisiae*, *Schizosaccharomyces pombe*).",
+      "question": "Phát biểu nào mô tả ĐÚNG đặc điểm tìm `oriC` ở các nhóm sinh vật này theo Chương 1?",
+      "options": {
+        "A": "Cổ khuẩn luôn chỉ có duy nhất 1 oriC giống E. coli và bộ máy nhân đôi của chúng giống hệt vi khuẩn.",
+        "B": "S. cerevisiae có khoảng 400 oriC chia sẻ mẫu giàu T gọi là ARS Consensus Sequence (ACS, dài 11–17 nt), nhưng ở S. pombe vùng gắn chỉ là các đoạn giàu AT lỏng lẻo nên gần như bất khả thi nếu chỉ dựa vào phân tích trình tự.",
+        "C": "Thuật toán Minimum Skew đã giải quyết trọn vẹn bài toán định vị đa oriC ở mọi loài cổ khuẩn, kể cả Methanococcus jannaschii.",
+        "D": "Ở nấm men, chỉ cần tìm 9-mer lặp 3 lần bằng FREQUENTWORDS là định vị chính xác tất cả 400 oriC."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Bộ máy nhân đôi của cổ khuẩn gần với sinh vật nhân thực hơn vi khuẩn, và nhiều cổ khuẩn có đa oriC (ví dụ Sulfolobus solfataricus có 3 oriC).",
+        "B": "Đúng. Đây chính là thách thức cốt lõi trong phần Open Problems: S. cerevisiae có ~400 oriC với motif ACS (11–17 nt) bám vào Origin Recognition Complex, còn S. pombe có vùng giàu AT quá lỏng lẻo để phần mềm dự đoán thuần trình tự hoạt động chính xác.",
+        "C": "Sai. Chương 1 nêu rõ hiện chưa có thuật toán chính xác để xác định đa oriC ở cổ khuẩn mới giải trình tự, và oriC của Methanococcus jannaschii vẫn chưa được xác định.",
+        "D": "Sai. Motif của nấm men là ACS 11–17 nt có độ biến thiên cao (không phải DnaA box 9-mer kiểu vi khuẩn)."
+      }
+    },
+    {
+      "id": 19,
+      "scenario": "Trong thí nghiệm Meselson–Stahl (1958), vi khuẩn E. coli được nuôi bão hòa trong môi trường nitơ nặng $^{15}\\text{N}$ rồi chuyển sang môi trường nitơ nhẹ $^{14}\\text{N}$. Bạn đem mẫu DNA ly tâm phân tách theo tỷ trọng sau vòng nhân đôi thứ 1 và vòng nhân đôi thứ 2.",
+      "question": "Kết quả thực nghiệm ở vòng 1 và vòng 2 lần lượt loại bỏ những mô hình nhân đôi nào?",
+      "options": {
+        "A": "Vòng 1 (1 băng tỷ trọng trung gian) loại bỏ mô hình bảo toàn (conservative); Vòng 2 (2 băng: 50% trung gian, 50% nhẹ) loại bỏ mô hình phân tán (dispersive) và khẳng định mô hình bán bảo toàn (semiconservative).",
+        "B": "Vòng 1 loại bỏ mô hình bán bảo toàn; Vòng 2 khẳng định mô hình bảo toàn.",
+        "C": "Vòng 1 đã đủ để loại bỏ cả hai mô hình bảo toàn và phân tán cùng lúc.",
+        "D": "Vòng 2 chỉ cho thấy 1 băng duy nhất có 25% $^{15}\\text{N}$ và 75% $^{14}\\text{N}$, chứng minh mô hình phân tán."
+      },
+      "correct_answer": "A",
+      "explanations": {
+        "A": "Đúng. Mô hình bảo toàn dự đoán 2 băng riêng biệt ngay ở vòng 1 nên bị bác bỏ ngay vòng 1. Cả phân tán và bán bảo toàn đều dự đoán 1 băng ở vòng 1, nhưng sang vòng 2 phân tán dự đoán vẫn 1 băng (25%/75%) trong khi thực nghiệm thu được 2 băng (50% trung gian, 50% nhẹ) khớp hoàn toàn với bán bảo toàn.",
+        "B": "Sai. Kết quả thực nghiệm khẳng định mô hình bán bảo toàn, không phải bảo toàn.",
+        "C": "Sai. Sau vòng 1, cả bán bảo toàn và phân tán đều cho đúng 1 băng tỷ trọng trung gian duy nhất nên chưa phân biệt được hai mô hình này.",
+        "D": "Sai. 1 băng 25%/75% là dự đoán lý thuyết của mô hình phân tán, trái ngược với kết quả 2 băng thực tế mà Meselson–Stahl quan sát được."
+      }
+    },
+    {
+      "id": 20,
+      "scenario": "Khi đánh giá xác suất một k-mer ngẫu nhiên xuất hiện nhiều lần (Overlapping Words Paradox), đồng nghiệp của bạn khẳng định rằng với chuỗi nhị phân ngẫu nhiên dài 4, mọi 2-mer như `'01'` và `'11'` đều có xác suất xuất hiện ít nhất 1 lần bằng nhau và xác suất xuất hiện ít nhất 2 lần cũng bằng nhau.",
+      "question": "Nhận định thực tế đúng theo phân tích xác suất trong Chương 1 là gì?",
+      "options": {
+        "A": "Đồng nghiệp nói đúng vì mỗi ký tự 0 và 1 xuất hiện độc lập với xác suất 1/2.",
+        "B": "Sai: với t = 1 thì `'01'` dễ xuất hiện hơn (`11/16` so với `8/16`), nhưng với t = 2 thì `'11'` lại dễ xuất hiện hơn (`3/16` so với `1/16`) vì các lần xuất hiện của `'11'` có thể chồng lấp lên nhau.",
+        "C": "Sai: `'11'` luôn có xác suất cao hơn `'01'` ở cả t = 1 và t = 2.",
+        "D": "Sai: `'01'` luôn có xác suất cao hơn `'11'` ở cả t = 1 và t = 2."
+      },
+      "correct_answer": "B",
+      "explanations": {
+        "A": "Sai. Tuy từng bit độc lập, nhưng các chuỗi con tại những vị trí kề nhau phụ thuộc nhau qua khả năng tự chồng lấp (self-overlap).",
+        "B": "Đúng. `'01'` không thể tự chồng lấp nên phủ rộng hơn ở t = 1 (11/16 chuỗi chứa `'01'`, vs 8/16 cho `'11'`), nhưng chỉ có đúng 1 chuỗi `'0101'` chứa 2 lần `'01'` (1/16), còn `'11'` tự chồng lấp được trong `'0111'`, `'1110'`, `'1111'` nên đạt 3/16.",
+        "C": "Sai. Ở t = 1, `'11'` có xác suất thấp hơn (`8/16 < 11/16`).",
+        "D": "Sai. Ở t = 2, `'01'` có xác suất thấp hơn (`1/16 < 3/16`)."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "id": 1,
+      "category": "Biology",
+      "front": "oriC và terC là gì trong nhiễm sắc thể vòng của vi khuẩn?",
+      "back": "oriC (origin of replication) là vùng dài ~500 nt nơi DNA polymerase khởi phát nhân đôi; terC (terminus of replication) là vùng kết thúc sao chép nằm gần đối diện với oriC."
+    },
+    {
+      "id": 2,
+      "category": "Biology",
+      "front": "DnaA box là gì và độ dài điển hình ở vi khuẩn là bao nhiêu?",
+      "back": "Là trình tự DNA ngắn (~9 nucleotide, tức 9-mer) lặp lại nhiều lần trong oriC đóng vai trò tín hiệu cho protein DnaA bám vào để khởi động quá trình nhân đôi."
+    },
+    {
+      "id": 3,
+      "category": "Algorithms",
+      "front": "k-mer và COUNT(Text, Pattern) được định nghĩa thế nào? Có tính chồng lấp không?",
+      "back": "k-mer là chuỗi con độ dài k. COUNT(Text, Pattern) đếm số lần Pattern xuất hiện trong Text bằng cửa sổ trượt từng 1 vị trí (0-based), CÓ tính các lần xuất hiện chồng lấp (ví dụ COUNT('CGATATATCCATAG', 'ATA') = 3)."
+    },
+    {
+      "id": 4,
+      "category": "Algorithms",
+      "front": "Độ phức tạp thời gian của thuật toán FREQUENTWORDS cơ bản là bao nhiêu?",
+      "back": "O(|Text|^2 · k), vì có (|Text| - k + 1) vị trí và mỗi vị trí gọi PATTERNCOUNT tốn O(|Text| · k)."
+    },
+    {
+      "id": 5,
+      "category": "Biology",
+      "front": "Tại sao phải xét cả Reverse Complement khi tìm DnaA box?",
+      "back": "Vì DNA là chuỗi xoắn kép gồm hai mạch bổ sung chạy ngược chiều 5' -> 3', và protein DnaA có thể bám vào DnaA box trên bất kỳ mạch nào trong hai mạch."
+    },
+    {
+      "id": 6,
+      "category": "Biology",
+      "front": "DnaA box giả thuyết/thực nghiệm của 3 vi khuẩn trong Chương 1 là gì?",
+      "back": "V. cholerae: ATGATCAAG / CTTGATCAT (6 lần chính xác, 8 lần d=1); T. petrophila: CCTACCACC / GGTGGTAGG (5 lần); E. coli: TTATCCACA / TGTGGATAA (4 lần với d=1 và reverse complement)."
+    },
+    {
+      "id": 7,
+      "category": "Algorithms",
+      "front": "Định nghĩa (L, t)-clump trong Clump Finding Problem?",
+      "back": "Một k-mer tạo (L, t)-clump trong Genome nếu tồn tại một đoạn con liên tiếp độ dài L của Genome chứa k-mer đó trọn vẹn ít nhất t lần."
+    },
+    {
+      "id": 8,
+      "category": "Biology",
+      "front": "Vì sao quá trình nhân đôi DNA lại bất đối xứng giữa hai nửa mạch?",
+      "back": "DNA polymerase chỉ chạy đơn hướng 3' -> 5' trên mạch khuôn: nó sao chép liên tục trên reverse half-strand (leading), nhưng trên forward half-strand (lagging) phải tổng hợp gián đoạn ngược về oriC thành các đoạn Okazaki (~2.000 nt) cần nhiều primer và DNA ligase nối lại."
+    },
+    {
+      "id": 9,
+      "category": "Biology",
+      "front": "Khử amin (Deamination) là gì và nó gây ra hệ quả gì lên thống kê nucleotide hai nửa mạch?",
+      "back": "Deamination biến C thành T, diễn ra nhanh gấp 100 lần trên DNA mạch đơn (forward half-strand). Kết quả: nửa mạch xuôi thiếu C (nhiều G hơn C), còn nửa mạch ngược thiếu G (nhiều C hơn G do cặp lệch T-G sửa thành T-A ở vòng sau)."
+    },
+    {
+      "id": 10,
+      "category": "Algorithms",
+      "front": "Công thức tính SKEW_i(Genome) và ý nghĩa của Minimum Skew?",
+      "back": "SKEW_0 = 0; gặp G cộng +1, gặp C trừ -1, gặp A/T cộng 0. Điểm đạt cực tiểu (Minimum Skew) đánh dấu ranh giới chuyển từ nửa mạch ngược (giảm) sang nửa mạch xuôi (tăng) — tức vị trí xấp xỉ của oriC."
+    },
+    {
+      "id": 11,
+      "category": "Biology",
+      "front": "Kết quả Minimum Skew trên E. coli chính xác đến mức nào?",
+      "back": "Skew của E. coli đạt cực đại tại 1550413 (terC) và cực tiểu tại 3923620 — chỉ cách điểm bắt đầu của oriC đã xác chứng thực nghiệm đúng 37 nucleotide."
+    },
+    {
+      "id": 12,
+      "category": "Algorithms",
+      "front": "Khoảng cách Hamming (Hamming Distance) và COUNT_d(Text, Pattern) là gì?",
+      "back": "Hamming Distance là số vị trí sai khác (p_i != q_i) giữa hai chuỗi cùng độ dài. COUNT_d(Text, Pattern) đếm số k-mer trong Text có khoảng cách Hamming <= d so với Pattern."
+    },
+    {
+      "id": 13,
+      "category": "Algorithms",
+      "front": "d-Neighborhood NEIGHBORS(Pattern, d) là gì và công thức kích thước của nó?",
+      "back": "Là tập mọi k-mer có khoảng cách Hamming <= d so với Pattern. Kích thước bằng tổng sum_{j=0..d} C(k, j) * 3^j (ví dụ k=3, d=1 có 1 + 9 = 10 chuỗi)."
+    },
+    {
+      "id": 14,
+      "category": "Optimization",
+      "front": "Công thức đệ quy của PATTERNTONUMBER(Pattern) là gì?",
+      "back": "PATTERNTONUMBER(Pattern) = 4 * PATTERNTONUMBER(PREFIX(Pattern)) + SYMBOLTONUMBER(LASTSYMBOL(Pattern)), với A=0, C=1, G=2, T=3 và trường hợp cơ sở chuỗi rỗng trả về 0."
+    },
+    {
+      "id": 15,
+      "category": "Optimization",
+      "front": "Khi nào nên dùng FINDINGFREQUENTWORDSBYSORTING thay cho FASTERFREQUENTWORDS?",
+      "back": "Khi k lớn (ví dụ k >= 15–20): FASTERFREQUENTWORDS cần mảng Frequency Array kích thước 4^k gây tràn bộ nhớ và tốn O(4^k + |Text|·k), còn Sorting chỉ tốn O(|Text|·(k + log|Text|)) thời gian và O(|Text|) bộ nhớ."
+    },
+    {
+      "id": 16,
+      "category": "Optimization",
+      "front": "BETTERCLUMPFINDING giảm độ phức tạp của CLUMPFINDING bằng cách nào?",
+      "back": "Chỉ gọi COMPUTINGFREQUENCIES đúng 1 lần cho cửa sổ đầu tiên, sau đó mỗi lần trượt cửa sổ sang phải 1 vị trí chỉ cập nhật đúng 2 phần tử: trừ 1 cho Genome(i-1, k) và cộng 1 cho Genome(i+L-k, k), đạt O(4^k + |Genome|·k)."
+    },
+    {
+      "id": 17,
+      "category": "Biology",
+      "front": "Vì sao một biểu đồ Skew có nhiều cực tiểu cục bộ chưa chắc đã chứng minh vi khuẩn có nhiều oriC?",
+      "back": "Vì các sự kiện tiến hóa như đảo đoạn (genome reversal) hoặc chuyển gen ngang (horizontal gene transfer) có thể chuyển đoạn DNA giữa hai nửa mạch và làm méo Skew. Cần kiểm chứng thêm bằng sự xuất hiện của các cụm DnaA box tại các cực tiểu đó."
+    },
+    {
+      "id": 18,
+      "category": "Biology",
+      "front": "ARS Consensus Sequence (ACS) là gì?",
+      "back": "Là motif giàu Thymine dài 11–17 nt chia sẻ chung bởi ~400 vùng oriC ở nấm men Saccharomyces cerevisiae, nơi phức hợp Origin Recognition Complex bám vào để khởi phát sao chép."
+    },
+    {
+      "id": 19,
+      "category": "Probability & Detours",
+      "front": "Thí nghiệm Meselson–Stahl (1958) đã chứng minh điều gì qua các vòng ly tâm 15N/14N?",
+      "back": "Chứng minh DNA nhân đôi theo cơ chế bán bảo toàn (semiconservative): Vòng 1 cho 1 băng trung gian (loại bảo toàn); Vòng 2 cho 2 băng 50% trung gian / 50% nhẹ (loại phân tán); Vòng 3 cho 25% trung gian / 75% nhẹ."
+    },
+    {
+      "id": 20,
+      "category": "Probability & Detours",
+      "front": "Overlapping Words Paradox và trò chơi 'Best Bet for Simpletons' minh họa điều gì?",
+      "back": "Các k-mer cùng độ dài có xác suất xuất hiện khác nhau do khả năng tự chồng lấp (ví dụ '01' vs '11'). Trong Best Bet for Simpletons (k > 2), trò chơi có tính không bắc cầu và Người chơi 2 luôn chọn được B thắng A theo công thức Conway dùng đa thức tương quan K_{A,B}(t)."
+    }
+  ]
+}

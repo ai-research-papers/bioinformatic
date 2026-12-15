@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioinformatics Algorithms — Interactive Book</title>
+
+  <!-- Fonts optimized for Vietnamese long-form reading & code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1E293B',
+            obsidian: '#0E1117',
+            panel: '#161B22',
+            brand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+              900: '#134E4A',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX for crisp LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Marked.js for Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@14.1.3/marked.min.js"></script>
+
+  <!-- Mermaid.js for flowcharts & decision trees -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js"></script>
+
+  <!-- Custom reading & 3D flip-card styles -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-paper text-ink dark:bg-obsidian dark:text-slate-200 font-sans antialiased selection:bg-brand-200 dark:selection:bg-brand-900">
+  <!-- Mobile sidebar backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 hidden bg-slate-950/50 backdrop-blur-xs lg:hidden"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Left Navigation Sidebar -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-40 flex w-76 -translate-x-full flex-col border-r border-slate-200/90 bg-white/95 backdrop-blur transition-transform duration-200 dark:border-slate-800 dark:bg-panel/95 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
+    >
+      <!-- Brand Header -->
+      <div class="flex items-center justify-between border-b border-slate-200/80 px-5 py-4 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-700 text-white shadow-sm dark:bg-brand-500 dark:text-slate-950">
+            <span class="text-lg font-bold">🧬</span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="truncate text-sm font-bold tracking-tight text-slate-900 dark:text-white">
+              Bioinformatics Book
+            </h1>
+            <p class="truncate text-xs text-slate-500 dark:text-slate-400">
+              Interactive Learning Edition
+            </p>
+          </div>
+        </div>
+        <button
+          id="close-sidebar-btn"
+          type="button"
+          class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden"
+          aria-label="Đóng thanh điều hướng"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Overall Progress Card -->
+      <div class="border-b border-slate-200/80 px-5 py-4 dark:border-slate-800">
+        <div class="mb-1.5 flex items-center justify-between text-xs font-semibold">
+          <span class="text-slate-600 dark:text-slate-300">Tiến độ chương hiện tại</span>
+          <span id="overall-progress-pct" class="text-brand-700 dark:text-brand-400">0%</span>
+        </div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+          <div
+            id="overall-progress-bar"
+            class="h-full rounded-full bg-brand-600 transition-all duration-300 dark:bg-brand-400"
+            style="width: 0%"
+          ></div>
+        </div>
+        <p id="overall-progress-detail" class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+          0 / 5 học phần hoàn thành
+        </p>
+      </div>
+
+      <!-- Scrollable Navigation Modules -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Điều hướng chương và học phần">
+        <div id="sidebar-modules-heading" class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          Các Module — Chương 1
+        </div>
+        <ul id="sidebar-modules" class="space-y-1">
+          <!-- Populated dynamically by app.js -->
+        </ul>
+
+        <div class="mt-6 mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          Mục lục Sách
+        </div>
+        <ul id="sidebar-chapters" class="space-y-1">
+          <!-- Populated dynamically by app.js -->
+        </ul>
+      </nav>
+
+      <!-- Reading Preferences Footer -->
+      <div class="border-t border-slate-200/80 px-4 py-3 dark:border-slate-800">
+        <div class="flex items-center justify-between gap-2">
+          <!-- Font Size Controls -->
+          <div class="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-900">
+            <button
+              id="font-dec-btn"
+              type="button"
+              class="rounded-md px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800"
+              title="Giảm cỡ chữ"
+            >
+              A-
+            </button>
+            <button
+              id="font-reset-btn"
+              type="button"
+              class="rounded-md px-2 py-1 text-xs font-medium text-slate-500 hover:bg-white dark:text-slate-400 dark:hover:bg-slate-800"
+              title="Cỡ chữ mặc định"
+            >
+              A
+            </button>
+            <button
+              id="font-inc-btn"
+              type="button"
+              class="rounded-md px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800"
+              title="Tăng cỡ chữ"
+            >
+              A+
+            </button>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            title="Chuyển chế độ Sáng / Tối"
+          >
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+
+        <button
+          id="reset-progress-btn"
+          type="button"
+          class="mt-2.5 w-full rounded-lg py-1.5 text-center text-[11px] font-medium text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
+        >
+          Đặt lại tiến độ học tập
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <!-- Sticky Top Header + Learning Speed Tabs -->
+      <header class="sticky top-0 z-20 border-b border-slate-200/85 bg-paper/90 backdrop-blur dark:border-slate-800 dark:bg-obsidian/90">
+        <div class="mx-auto max-w-5xl px-4 pt-3.5 pb-3 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+              <button
+                id="open-sidebar-btn"
+                type="button"
+                class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-panel dark:text-slate-200 lg:hidden"
+                aria-label="Mở thanh điều hướng"
+              >
+                ☰
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-400">
+                  <span id="chapter-badge">Chapter 01</span>
+                  <span class="text-slate-300 dark:text-slate-700">•</span>
+                  <span id="chapter-subtitle" class="truncate normal-case font-medium text-slate-500 dark:text-slate-400">
+                    Bioinformatics Algorithms (Vol. I)
+                  </span>
+                </div>
+                <h2 id="chapter-title" class="truncate text-base font-bold text-slate-900 dark:text-white sm:text-lg">
+                  Where in the Genome Does DNA Replication Begin?
+                </h2>
+              </div>
+            </div>
+
+            <div class="hidden items-center gap-2 sm:flex">
+              <span
+                id="header-quiz-badge"
+                class="hidden rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200 dark:bg-brand-900/40 dark:text-brand-300 dark:ring-brand-800"
+              ></span>
+            </div>
+          </div>
+
+          <!-- Learning Speed & Interactive Tabs -->
+          <div
+            id="tab-bar"
+            role="tablist"
+            aria-label="Chế độ học tập"
+            class="mt-3 flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"
+          >
+            <button
+              type="button"
+              role="tab"
+              data-tab="ultra-fast"
+              class="tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              🚀 Ultra-Fast
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-tab="fast-track"
+              class="tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              ⚡ Fast Track
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-tab="bilingual"
+              class="tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              📄 Full &amp; Bilingual
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-tab="flashcards"
+              class="tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              🃏 Flashcards
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-tab="quiz"
+              class="tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm"
+            >
+              ❓ Practice Quiz
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Stage -->
+      <main id="main-stage" class="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <!-- Protocol / Fetch Error Banner -->
+        <div
+          id="error-banner"
+          class="mb-6 hidden rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+        >
+          <p class="font-bold">⚠️ Không thể tải dữ liệu từ thư mục <code>data/chapter-01/</code></p>
+          <p id="error-banner-msg" class="mt-1.5 leading-relaxed"></p>
+          <div class="mt-3 rounded-xl bg-amber-100/80 p-3 font-mono text-xs dark:bg-slate-900">
+            python -m http.server 8000
+          </div>
+          <p class="mt-2 text-xs opacity-85">
+            Sau đó mở trình duyệt tại <code>http://localhost:8000</code> (hoặc triển khai trực tiếp lên GitHub Pages).
+          </p>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading-state" class="flex flex-col items-center justify-center py-24 text-slate-400">
+          <div class="h-8 w-8 animate-spin rounded-full border-2 border-brand-600 border-t-transparent dark:border-brand-400"></div>
+          <p class="mt-3 text-sm font-medium">Đang tải nội dung Chương 1...</p>
+        </div>
+
+        <!-- TAB 1: ULTRA-FAST -->
+        <section id="panel-ultra-fast" class="tab-panel hidden">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3.5 shadow-xs dark:border-slate-800 dark:bg-panel">
+            <div class="flex items-center gap-2.5 text-sm">
+              <span class="rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+                ⏱ 3–5 phút đọc
+              </span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">
+                Ý cốt lõi, từ khóa chuyên ngành &amp; bảng tra cứu nhanh
+              </span>
+            </div>
+            <button
+              type="button"
+              data-complete-module="ultra-fast"
+              class="complete-toggle-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold transition"
+            ></button>
+          </div>
+
+          <article
+            id="ultra-fast-content"
+            class="reader-prose mx-auto rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-panel sm:p-10"
+          ></article>
+
+          <div class="mt-6 flex justify-end">
+            <button
+              type="button"
+              data-goto-tab="fast-track"
+              class="rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-600 dark:bg-brand-500 dark:text-slate-950 dark:hover:bg-brand-400"
+            >
+              Tiếp tục: ⚡ Fast Track (15 phút) →
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 2: FAST TRACK -->
+        <section id="panel-fast-track" class="tab-panel hidden">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3.5 shadow-xs dark:border-slate-800 dark:bg-panel">
+            <div class="flex items-center gap-2.5 text-sm">
+              <span class="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
+                ⏱ ~15 phút đọc
+              </span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">
+                Sơ đồ tư duy Mermaid.js, Cây quyết định thuật toán &amp; Mã giả chuẩn
+              </span>
+            </div>
+            <button
+              type="button"
+              data-complete-module="fast-track"
+              class="complete-toggle-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold transition"
+            ></button>
+          </div>
+
+          <article
+            id="fast-track-content"
+            class="reader-prose mx-auto rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-panel sm:p-10"
+          ></article>
+
+          <div class="mt-6 flex justify-between gap-3">
+            <button
+              type="button"
+              data-goto-tab="ultra-fast"
+              class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-panel dark:text-slate-200"
+            >
+              ← Quay lại Ultra-Fast
+            </button>
+            <button
+              type="button"
+              data-goto-tab="bilingual"
+              class="rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-600 dark:bg-brand-500 dark:text-slate-950 dark:hover:bg-brand-400"
+            >
+              Tiếp tục: 📄 Full &amp; Bilingual →
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 3: FULL & BILINGUAL -->
+        <section id="panel-bilingual" class="tab-panel hidden">
+          <!-- Bilingual Control Bar -->
+          <div class="mb-5 space-y-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-panel">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  id="toggle-all-bilingual-btn"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold shadow-xs transition sm:text-sm"
+                >
+                  <span>🌐</span>
+                  <span id="toggle-all-bilingual-label">Dịch song ngữ Anh – Việt: TẮT</span>
+                </button>
+                <span id="bilingual-stats" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  0 đoạn
+                </span>
+              </div>
+
+              <button
+                type="button"
+                data-complete-module="bilingual"
+                class="complete-toggle-btn rounded-xl px-3.5 py-1.5 text-xs font-semibold transition"
+              ></button>
+            </div>
+
+            <div class="grid gap-2.5 sm:grid-cols-12">
+              <div class="relative sm:col-span-7">
+                <input
+                  id="bilingual-search"
+                  type="search"
+                  placeholder="Tìm kiếm từ khóa, thuật ngữ (VD: oriC, Skew, Hamming, DnaA...)"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-4 pl-9 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-brand-400"
+                />
+                <span class="pointer-events-none absolute top-2.5 left-3 text-slate-400">🔍</span>
+              </div>
+              <div class="sm:col-span-5">
+                <select
+                  id="bilingual-section-jump"
+                  aria-label="Chuyển nhanh đến mục"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-brand-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  <option value="">📑 Chuyển nhanh đến mục...</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bilingual Segments List -->
+          <div id="bilingual-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 4: FLASHCARDS -->
+        <section id="panel-flashcards" class="tab-panel hidden">
+          <!-- Flashcards Header & Filters -->
+          <div class="mb-6 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-panel">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                <span id="fc-mastered-count" class="rounded-lg bg-emerald-50 px-2.5 py-1 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                  ✅ Đã thuộc: 0
+                </span>
+                <span id="fc-review-count" class="rounded-lg bg-amber-50 px-2.5 py-1 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                  🔁 Cần ôn lại: 0
+                </span>
+                <span id="fc-unseen-count" class="rounded-lg bg-slate-100 px-2.5 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  ⬜ Chưa đánh dấu: 20
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  id="fc-shuffle-btn"
+                  type="button"
+                  class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  🔀 Xáo trộn
+                </button>
+                <button
+                  id="fc-reset-btn"
+                  type="button"
+                  class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
+                >
+                  ↺ Đặt lại thẻ
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <div id="fc-category-filters" class="flex flex-wrap gap-1.5"></div>
+              <div id="fc-status-filters" class="flex flex-wrap gap-1.5">
+                <button type="button" data-fc-status="all" class="fc-filter-pill">Tất cả</button>
+                <button type="button" data-fc-status="review" class="fc-filter-pill">Cần ôn lại</button>
+                <button type="button" data-fc-status="mastered" class="fc-filter-pill">Đã thuộc</button>
+                <button type="button" data-fc-status="unseen" class="fc-filter-pill">Chưa đánh dấu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Flip Card Stage -->
+          <div id="fc-empty-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center dark:border-slate-700 dark:bg-panel">
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">
+              Không có thẻ nào khớp với bộ lọc hiện tại.
+            </p>
+            <button
+              id="fc-clear-filter-btn"
+              type="button"
+              class="mt-3 rounded-xl bg-brand-700 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-600"
+            >
+              Hiển thị tất cả thẻ
+            </button>
+          </div>
+
+          <div id="fc-stage" class="mx-auto max-w-2xl">
+            <div class="mb-3 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span id="fc-counter">Thẻ 1 / 20</span>
+              <span id="fc-current-status-badge"></span>
+            </div>
+
+            <div
+              id="flashcard-scene"
+              class="flip-scene cursor-pointer select-none"
+              tabindex="0"
+              role="button"
+              aria-label="Nhấn để lật thẻ Flashcard"
+            >
+              <div id="flashcard-inner" class="flip-card">
+                <!-- Front Face -->
+                <div class="flip-face flip-front rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm dark:border-slate-700/80 dark:bg-panel sm:p-10">
+                  <div class="flex items-center justify-between">
+                    <span id="fc-category-badge" class="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-900/50 dark:text-brand-300">
+                      Biology
+                    </span>
+                    <span class="text-xs font-medium text-slate-400">Mặt trước • Câu hỏi</span>
+                  </div>
+                  <div class="my-auto flex flex-1 items-center justify-center py-8 text-center">
+                    <p id="fc-front-text" class="text-lg font-bold leading-relaxed text-slate-900 dark:text-white sm:text-xl"></p>
+                  </div>
+                  <div class="text-center text-xs text-slate-400 dark:text-slate-500">
+                    👆 Nhấn vào thẻ (hoặc phím <kbd class="rounded border border-slate-300 px-1.5 py-0.5 font-mono text-[10px] dark:border-slate-600">Space</kbd>) để lật xem đáp án
+                  </div>
+                </div>
+
+                <!-- Back Face -->
+                <div class="flip-face flip-back rounded-3xl border-2 border-brand-500/40 bg-brand-50/40 p-7 shadow-sm dark:border-brand-400/30 dark:bg-slate-900 sm:p-10">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white dark:bg-brand-400 dark:text-slate-950">
+                      Đáp án
+                    </span>
+                    <span class="text-xs font-medium text-slate-400">Mặt sau • Kiến thức cốt lõi</span>
+                  </div>
+                  <div class="my-auto flex flex-1 items-center justify-center py-6 text-center">
+                    <p id="fc-back-text" class="text-base leading-relaxed text-slate-800 dark:text-slate-100 sm:text-lg"></p>
+                  </div>
+                  <div class="text-center text-xs text-slate-400 dark:text-slate-500">
+                    Nhấn lại vào thẻ để quay về mặt câu hỏi
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls & Mastery Buttons -->
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <button
+                id="fc-prev-btn"
+                type="button"
+                class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-panel dark:text-slate-200"
+              >
+                ← Thẻ trước
+              </button>
+
+              <div class="flex items-center gap-2.5">
+                <button
+                  id="fc-mark-review-btn"
+                  type="button"
+                  class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-800 transition hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-900/60"
+                >
+                  🔁 Cần ôn lại
+                </button>
+                <button
+                  id="fc-mark-mastered-btn"
+                  type="button"
+                  class="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-500 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+                >
+                  ✅ Đã thuộc
+                </button>
+              </div>
+
+              <button
+                id="fc-next-btn"
+                type="button"
+                class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-panel dark:text-slate-200"
+              >
+                Thẻ sau →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: PRACTICE QUIZ -->
+        <section id="panel-quiz" class="tab-panel hidden">
+          <!-- Quiz Top Bar -->
+          <div class="mb-5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-panel">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                <span id="quiz-progress-text" class="text-slate-700 dark:text-slate-200">Câu 1 / 20</span>
+                <span id="quiz-live-score" class="rounded-lg bg-brand-50 px-2.5 py-1 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+                  Điểm hiện tại: 0 / 0
+                </span>
+                <span id="quiz-best-score" class="hidden rounded-lg bg-amber-50 px-2.5 py-1 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300"></span>
+              </div>
+              <button
+                id="quiz-restart-btn"
+                type="button"
+                class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              >
+                🔄 Làm lại bài thi
+              </button>
+            </div>
+
+            <!-- Question Number Navigator -->
+            <div id="quiz-nav-pills" class="mt-3 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-800"></div>
+          </div>
+
+          <!-- Active Quiz Question Card -->
+          <div id="quiz-question-card" class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-panel sm:p-8">
+            <div class="mb-4 rounded-xl border-l-4 border-brand-600 bg-slate-50 p-4 text-sm leading-relaxed text-slate-700 dark:border-brand-400 dark:bg-slate-900/70 dark:text-slate-300">
+              <div class="mb-1 text-[11px] font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
+                Tình huống thực tế
+              </div>
+              <p id="quiz-scenario"></p>
+            </div>
+
+            <h3 id="quiz-question-text" class="text-base font-bold leading-snug text-slate-900 dark:text-white sm:text-lg"></h3>
+
+            <div id="quiz-options" class="mt-5 space-y-2.5"></div>
+
+            <!-- Immediate Explanation Box -->
+            <div id="quiz-feedback" class="mt-6 hidden rounded-2xl border p-5">
+              <div id="quiz-feedback-header" class="mb-3 flex items-center gap-2 text-sm font-bold"></div>
+              <div id="quiz-explanations-list" class="space-y-2 text-sm leading-relaxed"></div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+              <button
+                id="quiz-prev-btn"
+                type="button"
+                class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                ← Câu trước
+              </button>
+              <button
+                id="quiz-next-btn"
+                type="button"
+                class="rounded-xl bg-brand-700 px-5 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-600 dark:bg-brand-500 dark:text-slate-950 dark:hover:bg-brand-400"
+              >
+                Câu tiếp theo →
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Summary Card -->
+          <div id="quiz-summary-card" class="hidden rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-xs dark:border-slate-800 dark:bg-panel">
+            <div id="quiz-summary-emoji" class="text-5xl">🎉</div>
+            <h3 class="mt-3 text-2xl font-bold text-slate-900 dark:text-white">Hoàn thành Practice Quiz!</h3>
+            <p id="quiz-summary-score" class="mt-2 text-4xl font-extrabold text-brand-700 dark:text-brand-400"></p>
+            <p id="quiz-summary-msg" class="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-300"></p>
+            <p id="quiz-summary-saved" class="mt-2 text-xs text-slate-400"></p>
+
+            <div id="quiz-wrong-review" class="mx-auto mt-6 max-w-2xl text-left"></div>
+
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <button
+                id="quiz-summary-retry-btn"
+                type="button"
+                class="rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-600 dark:bg-brand-500 dark:text-slate-950"
+              >
+                🔄 Làm lại bài kiểm tra
+              </button>
+              <button
+                type="button"
+                data-goto-tab="flashcards"
+                class="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                🃏 Ôn tập bằng Flashcards
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

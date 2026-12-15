@@ -1,0 +1,81 @@
+name: Deploy Interactive Book to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JS syntax and chapter data
+        run: |
+          node --check app.js
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+
+          chapters = json.loads(Path("data/chapters.json").read_text(encoding="utf-8"))
+          assert isinstance(chapters.get("chapters"), list) and chapters["chapters"], (
+              "data/chapters.json must contain a non-empty chapters list"
+          )
+
+          for ch in chapters["chapters"]:
+              if not ch.get("available"):
+                  continue
+              ch_dir = Path(ch["path"])
+              for req in ("ultra-fast.md", "fast-track.md", "bilingual.json", "quiz-and-cards.json"):
+                  p = ch_dir / req
+                  assert p.is_file() and p.stat().st_size > 0, f"Missing or empty {p}"
+              bilingual = json.loads((ch_dir / "bilingual.json").read_text(encoding="utf-8"))
+              assert isinstance(bilingual, list) and len(bilingual) > 0, (
+                  f"Invalid bilingual.json in {ch_dir}"
+              )
+              qc = json.loads((ch_dir / "quiz-and-cards.json").read_text(encoding="utf-8"))
+              assert isinstance(qc.get("quizzes"), list) and len(qc["quizzes"]) > 0
+              assert isinstance(qc.get("flashcards"), list) and len(qc["flashcards"]) > 0
+              print(
+                  f"Validated {ch['id']}: {len(bilingual)} bilingual segments, "
+                  f"{len(qc['quizzes'])} quizzes, {len(qc['flashcards'])} flashcards"
+              )
+          EOF
+
+      - name: Stage static site into _site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html styles.css app.js _site/
+          cp -r data _site/
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

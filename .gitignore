@@ -1,0 +1,18 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Large local PDFs & raw PDF conversion outputs (keep data/ tracked for the web app)
+*.pdf
+output/
+
+# GitHub Pages staging dir
+_site/
+
+# Nested cloned repo folder (if present)
+bioinformatic/

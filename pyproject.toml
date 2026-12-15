@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdf2chapters"
+version = "0.1.0"
+description = "100% local CLI to split a PDF into one Markdown file per chapter with cropped figure images."
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf>=1.24",
+    "docling>=2.0",
+    "rapidocr-onnxruntime>=1.3",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+pdf2chapters = "pdf2chapters.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdf2chapters"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

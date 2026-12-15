@@ -1,0 +1,380 @@
+/* Custom Reading Typography, Mermaid Styling & 3D Flashcard Flip */
+
+:root {
+  --reader-font-size: 16px;
+}
+
+.w-76 {
+  width: 19rem;
+}
+
+/* Hide scrollbars cleanly for horizontal tab bar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Active & Inactive Tab Styles */
+.tab-btn {
+  color: #475569;
+  background: transparent;
+}
+.dark .tab-btn {
+  color: #94a3b8;
+}
+.tab-btn:hover {
+  background: rgba(15, 118, 110, 0.08);
+  color: #0f766e;
+}
+.dark .tab-btn:hover {
+  background: rgba(45, 212, 191, 0.1);
+  color: #2dd4bf;
+}
+.tab-btn.is-active {
+  background: #0f766e;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+.dark .tab-btn.is-active {
+  background: #2dd4bf;
+  color: #0e1117;
+}
+
+/* Long-Form Reading Prose */
+.reader-prose {
+  font-size: var(--reader-font-size);
+  line-height: 1.8;
+  color: #1e293b;
+}
+.dark .reader-prose {
+  color: #dbe4ee;
+}
+
+.reader-prose > :first-child {
+  margin-top: 0;
+}
+
+.reader-prose h1 {
+  font-size: 1.75em;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: #0f172a;
+}
+.dark .reader-prose h1 {
+  color: #f8fafc;
+}
+
+.reader-prose h2 {
+  font-size: 1.32em;
+  line-height: 1.35;
+  font-weight: 700;
+  margin-top: 2.1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #0f172a;
+}
+.dark .reader-prose h2 {
+  border-bottom-color: #263040;
+  color: #f1f5f9;
+}
+
+.reader-prose h3 {
+  font-size: 1.1em;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #0f766e;
+}
+.dark .reader-prose h3 {
+  color: #2dd4bf;
+}
+
+.reader-prose p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.reader-prose ul,
+.reader-prose ol {
+  margin-top: 0.65rem;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+.reader-prose ul {
+  list-style-type: disc;
+}
+.reader-prose ol {
+  list-style-type: decimal;
+}
+.reader-prose li {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.reader-prose li > ul,
+.reader-prose li > ol {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.reader-prose blockquote {
+  margin: 1.15rem 0;
+  padding: 0.75rem 1.1rem;
+  border-left: 4px solid #0d9488;
+  background: #f0fdfa;
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: #134e4a;
+  font-size: 0.94em;
+}
+.dark .reader-prose blockquote {
+  border-left-color: #2dd4bf;
+  background: rgba(19, 78, 74, 0.25);
+  color: #ccfbf1;
+}
+.reader-prose blockquote p {
+  margin: 0.2rem 0;
+}
+
+.reader-prose hr {
+  margin: 1.75rem 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+.dark .reader-prose hr {
+  border-top-color: #263040;
+}
+
+.reader-prose code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.86em;
+  background: #f1f5f9;
+  color: #0f766e;
+  padding: 0.14rem 0.4rem;
+  border-radius: 0.375rem;
+  word-break: break-word;
+}
+.dark .reader-prose code {
+  background: #1f2937;
+  color: #5eead4;
+}
+
+.reader-prose pre {
+  margin: 1.1rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: 0.85rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  overflow-x: auto;
+  border: 1px solid #1e293b;
+  line-height: 1.6;
+}
+.dark .reader-prose pre {
+  background: #090d12;
+  border-color: #273244;
+}
+.reader-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 0.84em;
+  word-break: normal;
+  white-space: pre;
+}
+
+/* Tables inside Markdown & Bilingual cards */
+.reader-prose .table-wrap,
+.bilingual-prose .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+.dark .reader-prose .table-wrap,
+.dark .bilingual-prose .table-wrap {
+  border-color: #2b3648;
+}
+
+.reader-prose table,
+.bilingual-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88em;
+  line-height: 1.5;
+}
+.reader-prose thead th,
+.bilingual-prose thead th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+.dark .reader-prose thead th,
+.dark .bilingual-prose thead th {
+  background: #1c2331;
+  color: #f1f5f9;
+  border-bottom-color: #334155;
+}
+.reader-prose tbody td,
+.bilingual-prose tbody td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+.dark .reader-prose tbody td,
+.dark .bilingual-prose tbody td {
+  border-bottom-color: #242e3e;
+}
+.reader-prose tbody tr:last-child td,
+.bilingual-prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+.reader-prose tbody tr:nth-child(even),
+.bilingual-prose tbody tr:nth-child(even) {
+  background: rgba(248, 250, 252, 0.7);
+}
+.dark .reader-prose tbody tr:nth-child(even),
+.dark .bilingual-prose tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.35);
+}
+
+/* Mermaid Diagram Container */
+.mermaid-container {
+  margin: 1.4rem 0;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+.dark .mermaid-container {
+  border-color: #2b3648;
+  background: #0d131b;
+}
+.mermaid-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Compact prose inside Bilingual cards */
+.bilingual-prose {
+  font-size: var(--reader-font-size);
+  line-height: 1.72;
+}
+.bilingual-prose h2 {
+  font-size: 1.15em;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  color: #0f172a;
+}
+.dark .bilingual-prose h2 {
+  color: #f8fafc;
+}
+.bilingual-prose p {
+  margin: 0.4rem 0;
+}
+.bilingual-prose p:first-child {
+  margin-top: 0;
+}
+.bilingual-prose p:last-child {
+  margin-bottom: 0;
+}
+.bilingual-prose pre {
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  overflow-x: auto;
+  font-size: 0.82em;
+  line-height: 1.55;
+}
+.dark .bilingual-prose pre {
+  background: #090d12;
+  border: 1px solid #263142;
+}
+.bilingual-prose code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.86em;
+  word-break: break-word;
+}
+.bilingual-prose pre code {
+  word-break: normal;
+  white-space: pre-wrap;
+}
+
+/* 3D Flashcard Flip */
+.flip-scene {
+  perspective: 1400px;
+  min-height: 340px;
+}
+.flip-card {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Flashcard Filter Pills */
+.fc-filter-pill {
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+  transition: all 0.15s ease;
+}
+.dark .fc-filter-pill {
+  color: #94a3b8;
+  background: #1e293b;
+}
+.fc-filter-pill:hover {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+.dark .fc-filter-pill:hover {
+  color: #2dd4bf;
+  background: rgba(19, 78, 74, 0.5);
+}
+.fc-filter-pill.is-active {
+  background: #0f766e;
+  color: #ffffff;
+}
+.dark .fc-filter-pill.is-active {
+  background: #2dd4bf;
+  color: #0e1117;
+}
+
+/* KaTeX Overflow Guard */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
