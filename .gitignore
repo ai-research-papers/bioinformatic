@@ -11,6 +11,10 @@ build/
 *.pdf
 output/
 
+# Secrets & translation checkpoints
+.env
+*.checkpoint.json
+
 # GitHub Pages staging dir
 _site/
 

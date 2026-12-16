@@ -13,10 +13,14 @@ dependencies = [
     "rapidocr-onnxruntime>=1.3",
     "pillow>=10.0",
     "pyyaml>=6.0",
+    "google-genai>=1.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
 ]
 
 [project.scripts]
 pdf2chapters = "pdf2chapters.cli:main"
+md2bilingual = "md2bilingual.cli:main"
 
 [dependency-groups]
 dev = [
@@ -24,7 +28,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pdf2chapters"]
+packages = ["src/pdf2chapters", "src/md2bilingual"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
